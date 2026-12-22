@@ -190,6 +190,18 @@ input[type="file"]{width:100%;max-width:100%;min-width:0}
   .set-row input{font-size:16px !important;padding:8px}
   .set-del{width:36px;height:36px}
 }
+
+/* === Text/File Importers (Workout Programs & Meal Plans) === */
+.import-preview{display:grid;gap:7px;margin-top:8px;max-height:240px;overflow:auto}
+.import-row{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:9px 11px}
+.import-row strong{display:block;font-size:12px}
+.import-row span{display:block;font-size:10px;color:var(--soft);margin-top:3px;line-height:1.4;overflow-wrap:anywhere}
+.meal-info{flex:1;min-width:0}
+.meal-desc{font-size:9.5px;color:var(--muted);margin-top:2px;line-height:1.35;overflow-wrap:anywhere}
+.import-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+@media(max-width:700px){
+  .import-preview{max-height:200px}
+}
 </style><style> .shortcuts{display:flex;gap:8px;margin:15px 0;flex-wrap:wrap}.shortcuts button{flex:1;padding:10px 6px;justify-content:center} #agenda button{width:100%;text-align:left}#agenda .source-item{display:flex;justify-content:space-between;gap:12px}#agenda strong{flex:1}#agenda span{white-space:nowrap} [hidden]{display:none!important} @media(max-width:700px){.hero .stats{grid-template-columns:1fr 1fr 1.3fr;gap:5px;margin-top:14px}.hero .stat{padding:10px 6px;min-width:0;overflow-wrap:anywhere}.hero .stat strong{font-size:16px}.hero .stat span{font-size:10px}.hero .hero-card{padding:16px}.shortcuts button{font-size:11px}.metric-num{overflow-wrap:anywhere}}
 #storageAlert{position:fixed;bottom:0;left:0;right:0;background:#873524;color:white;padding:12px;text-align:center;z-index:99999}
 .planRow input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
@@ -256,7 +268,7 @@ input[type="file"]{width:100%;max-width:100%;min-width:0}
         <div class="section-head"><div><h3>История зала</h3><p>В каждой записи сохраняются вес, подходы и повторения</p></div></div><div class="card"><div class="list" id="workoutsList"></div></div>
       </div>
       <div id="workoutExercisesTab" style="display:none"><div class="exercise-grid"><div class="card"><div class="toolbar"><div><div class="eyebrow">Каталог</div><div class="program-sub">Добавляй свои упражнения</div></div><button class="btn primary" id="addExerciseBtn">+ Добавить</button></div><div class="list" id="exerciseList"></div></div><div class="card"><div class="eyebrow">Подсказка</div><p class="hint">Свои упражнения сразу доступны в журнале и в конструкторе программ. Группу мышц указывай точно, чтобы позже удобнее собирать план.</p></div></div></div>
-      <div id="workoutProgramsTab" style="display:none"><div class="toolbar"><div class="toolbar-left"><span class="pill">Папки тренировок</span><span class="pill">Все стили</span></div><button class="btn primary" id="addProgramBtn">+ Создать программу</button></div><div class="program-grid" id="programList"></div></div>
+      <div id="workoutProgramsTab" style="display:none"><div class="toolbar"><div class="toolbar-left"><span class="pill">Папки тренировок</span><span class="pill">Все стили</span></div><div class="toolbar-left" style="width:auto"><button class="btn" id="importProgramBtn">+ Из текста / файла</button><button class="btn primary" id="addProgramBtn">+ Создать программу</button></div></div><div class="program-grid" id="programList"></div></div>
       <div id="workoutRunnerTab" style="display:none"><div id="runnerEmpty" class="card"><div class="eyebrow">Таймер программы</div><p class="hint">Выбери программу во вкладке «Программы» и нажми «Запустить».</p><button class="btn" data-wtab="programs">К программам</button></div><div id="runnerActive" style="display:none"><div class="timer"><div class="timer-main"><div class="timer-phase" id="runnerPhase">РАБОТА</div><div class="timer-clock" id="runnerClock">00:45</div><div class="timer-ex" id="runnerExercise">Упражнение</div><div class="timer-next" id="runnerNext">Следующий этап</div><div class="progress"><span id="runnerProgress"></span></div><div class="hint" id="runnerTotal">Общее время: —</div><div class="timer-actions" style="margin-top:14px"><button class="btn primary" id="runnerToggle">Начать</button><button class="btn" id="runnerPrev">Назад</button><button class="btn success" id="runnerFinish">✓ Готово</button><button class="btn danger" id="runnerStop">Остановить</button></div></div><div class="card"><div class="eyebrow" id="runnerStyle">Стиль</div><h3 id="runnerTitle" class="user-content" style="margin:8px 0 5px;font-size:15px">Программа</h3><p class="program-sub" id="runnerInfo"></p><div class="list" id="runnerPlan"></div></div></div></div></div>
     </div>
 
@@ -295,7 +307,7 @@ input[type="file"]{width:100%;max-width:100%;min-width:0}
           <div class="card"><div id="managerTasks"></div></div>
         </div>
         <div>
-          <div class="card"><div class="toolbar"><div><div class="eyebrow">Питание</div><div class="program-sub">Расписание приёмов пищи и отметки за сегодня.</div></div><button class="btn small primary" id="managerEatNowBtn">Я поел</button></div><div id="managerMeals"></div></div>
+          <div class="card"><div class="toolbar"><div><div class="eyebrow">Питание</div><div class="program-sub">Расписание приёмов пищи и отметки за сегодня.</div></div><div class="toolbar-left" style="width:auto"><button class="btn small" id="importMealPlanBtn">Импорт меню</button><button class="btn small primary" id="managerEatNowBtn">Я поел</button></div></div><div id="managerMeals"></div></div>
           <div class="card" style="margin-top:14px"><div class="eyebrow">Логика менеджера</div><div class="manager-callout" style="margin-top:10px"><strong>Питание.</strong> Если прошёл допустимый запас времени после запланированного приёма пищи и нет отметки — появляется задача.</div><div class="manager-callout" style="margin-top:8px"><strong>Расходы.</strong> Сумма расходов за день сравнивается с твоим дневным лимитом.</div><div class="manager-callout" style="margin-top:8px"><strong>Долги.</strong> Менеджер проверяет непогашенные долги, которые ты взял, и даты платежей.</div></div>
         </div>
       </div>
@@ -430,9 +442,9 @@ function managerSetDone(key,done=true){manager.done=manager.done||{};manager.don
 function managerNotify(key,title,body){if(!manager.notify||!('Notification' in window)||Notification.permission!=='granted')return;manager.notified=manager.notified||{};const k=managerStableKey('notify',key);if(manager.notified[k])return;try{new Notification(tr(title),{body:tr(body)});manager.notified[k]=Date.now();storage.setItem(KEY.manager,JSON.stringify(manager))}catch{}}
 function managerTasks(){const out=[];manager.mealTimes.forEach((m,i)=>{if(managerMealState(i)==='late'){out.push({key:`meal:${i}`,kind:'meal',tone:'warn',title:`Похоже, ты пропустил ${m.name.toLowerCase()}.`,text:`По плану ${m.time}. Если уже поел — отметь приём пищи.`,action:'eat',slotIndex:i});managerNotify(`meal:${i}`,'Менеджер — питание',`По плану ${m.name.toLowerCase()} в ${m.time}.`)}});const spend=managerTodaySpend();if(manager.dailySpendLimit>0&&spend>manager.dailySpendLimit){out.push({key:'spend',kind:'money',tone:'danger',title:'Расходы сегодня выше дневного лимита.',text:`Сегодня потрачено ${money(spend)} при лимите ${money(manager.dailySpendLimit)}.`,action:'finance'});managerNotify('spend','Менеджер — расходы',`Сегодня потрачено ${money(spend)} при лимите ${money(manager.dailySpendLimit)}.`)}const debt=managerDebtTotal();if(manager.debtAlertLimit>0&&debt>=manager.debtAlertLimit){out.push({key:'debt',kind:'debt',tone:'danger',title:'Долг к возврату достиг заданного порога.',text:`К возврату осталось ${money(debt)} по открытым долгам.`,action:'finance'});managerNotify('debt','Менеджер — долги',`Открытые долги: ${money(debt)}.`)}const todayKey=managerDayKey();const due=debts.filter(d=>d.status!=='paid'&&d.dueDate===todayKey);if(due.length){out.push({key:'due',kind:'due',tone:'danger',title:'Сегодня есть платеж по долгу.',text:due.map(d=>`${d.person} · ${money(d.amount)}`).join(' · '),action:'finance'});managerNotify('due','Менеджер — платёж сегодня',due.map(d=>`${d.person} · ${money(d.amount)}`).join(' · '))}const overdue=debts.filter(d=>d.status!=='paid'&&d.dueDate&&d.dueDate<todayKey);if(overdue.length){out.push({key:'overdue',kind:'due',tone:'danger',title:'Есть просроченные платежи по долгам.',text:overdue.map(d=>`${d.person} · ${money(d.amount)} (${dateHuman(d.dueDate)})`).join(' · '),action:'finance'});managerNotify('overdue','Менеджер — просроченный платёж',overdue.map(d=>`${d.person} · ${money(d.amount)}`).join(' · '))}return out}
 function managerScore(tasks){let score=100;tasks.filter(t=>!managerTaskDone(t.key)).forEach(t=>score-=t.tone==='danger'?22:10);return Math.max(0,score)}
-function renderManager(){if(!$('managerTasks'))return;const tasks=managerTasks(),tm=managerTodayMeals();$('managerScore').textContent=managerScore(tasks);$('managerStatusTitle').textContent=tasks.length?'Есть несколько вещей, которые стоит закрыть.':'День выглядит спокойно.';$('managerStatusSub').textContent=tasks.length?'Менеджер собрал самые важные напоминания.':'Менеджер продолжит наблюдение.';$('managerMealsCount').textContent=`${tm.length} / ${manager.mealTimes.length}`;$('managerSpendToday').textContent=money(managerTodaySpend());$('managerDebtTotal').textContent=money(managerDebtTotal());$('managerTasks').innerHTML=tasks.length?tasks.map(t=>`<div class="manager-task ${t.tone==='danger'?'danger':t.tone==='warn'?'warn':''} ${managerTaskDone(t.key)?'done':''}"><div class="manager-task-icon">${icon(t.kind==='money'||t.kind==='debt'?'wallet':t.kind==='due'?'calendar':'check')}</div><div><strong>${esc(t.title)}</strong><p>${esc(t.text)}</p><div class="manager-actions" style="margin-top:7px">${t.action==='eat'?`<button class="btn small primary" data-manager-eat="${t.slotIndex}">Я поел</button>`:''}${t.action==='finance'?`<button class="btn small" data-goto="finance">Открыть финансы</button>`:''}<button class="btn small" data-manager-done="${esc(t.key)}">${managerTaskDone(t.key)?'Вернуть':'Отметить'}</button></div></div></div>`).join(''):'<div class="empty">Срочных задач нет. Менеджер продолжает наблюдение.</div>';$('managerMeals').innerHTML=manager.mealTimes.map((m,i)=>{const st=managerMealState(i),logged=managerMealMatched(i);return `<div class="meal-row"><div class="meal-time">${esc(m.time)}</div><div class="meal-name user-content">${esc(mealLabel(m.name))}</div><div class="meal-state ${st==='ok'?'ok':''}">${logged?'Отмечено':st==='late'?'Пропущено':'Ожидается'}</div>${!logged?`<button class="btn small" data-manager-eat="${i}">Поел</button>`:`<button class="btn small" data-unmeal="${logged.id}">${icon('trash')}</button>`}</div>`}).join('');const hp=$('homeManagerPreview');if(hp){const openTasks=tasks.filter(t=>!managerTaskDone(t.key));const score=managerScore(tasks);hp.innerHTML=`<div class="home-manager-preview"><div class="home-manager-top"><div><strong style="font-size:13px">${esc(tr(openTasks.length?'Есть несколько вещей, которые стоит закрыть.':'День выглядит спокойно.'))}</strong><div class="program-sub">${esc(tr('Оценка дня:'))} ${score} / 100</div></div><div class="home-manager-stats"><span class="pill">${esc(tr('Питание'))}: ${tm.length} / ${manager.mealTimes.length}</span><span class="pill">${esc(tr('Расходы'))}: ${money(managerTodaySpend())}</span><span class="pill">${esc(tr('Долг к возврату'))}: ${money(managerDebtTotal())}</span></div></div>${openTasks.length?`<div class="list">${openTasks.slice(0,3).map(t=>`<div class="list-item" style="padding:8px 0"><div class="list-main"><div class="list-title">${esc(tr(t.title))}</div><div class="program-sub">${esc(tr(t.text))}</div></div>${t.action==='eat'?`<button class="btn small primary" data-manager-eat="${t.slotIndex}">${esc(tr('Я поел'))}</button>`:`<button class="btn small" data-goto="finance">${esc(tr('Финансы'))}</button>`}</div>`).join('')}</div>`:''}</div>`}}
+function renderManager(){if(!$('managerTasks'))return;const tasks=managerTasks(),tm=managerTodayMeals();$('managerScore').textContent=managerScore(tasks);$('managerStatusTitle').textContent=tasks.length?'Есть несколько вещей, которые стоит закрыть.':'День выглядит спокойно.';$('managerStatusSub').textContent=tasks.length?'Менеджер собрал самые важные напоминания.':'Менеджер продолжит наблюдение.';$('managerMealsCount').textContent=`${tm.length} / ${manager.mealTimes.length}`;$('managerSpendToday').textContent=money(managerTodaySpend());$('managerDebtTotal').textContent=money(managerDebtTotal());$('managerTasks').innerHTML=tasks.length?tasks.map(t=>`<div class="manager-task ${t.tone==='danger'?'danger':t.tone==='warn'?'warn':''} ${managerTaskDone(t.key)?'done':''}"><div class="manager-task-icon">${icon(t.kind==='money'||t.kind==='debt'?'wallet':t.kind==='due'?'calendar':'check')}</div><div><strong>${esc(t.title)}</strong><p>${esc(t.text)}</p><div class="manager-actions" style="margin-top:7px">${t.action==='eat'?`<button class="btn small primary" data-manager-eat="${t.slotIndex}">Я поел</button>`:''}${t.action==='finance'?`<button class="btn small" data-goto="finance">Открыть финансы</button>`:''}<button class="btn small" data-manager-done="${esc(t.key)}">${managerTaskDone(t.key)?'Вернуть':'Отметить'}</button></div></div></div>`).join(''):'<div class="empty">Срочных задач нет. Менеджер продолжает наблюдение.</div>';$('managerMeals').innerHTML=manager.mealTimes.map((m,i)=>{const st=managerMealState(i),logged=managerMealMatched(i);return `<div class="meal-row"><div class="meal-time">${esc(m.time)}</div><div class="meal-info"><div class="meal-name user-content">${esc(mealLabel(m.name))}</div>${m.desc?`<div class="meal-desc user-content">${esc(m.desc)}</div>`:''}</div><div class="meal-state ${st==='ok'?'ok':''}">${logged?'Отмечено':st==='late'?'Пропущено':'Ожидается'}</div>${!logged?`<button class="btn small" data-manager-eat="${i}">Поел</button>`:`<button class="btn small" data-unmeal="${logged.id}">${icon('trash')}</button>`}</div>`}).join('');const hp=$('homeManagerPreview');if(hp){const openTasks=tasks.filter(t=>!managerTaskDone(t.key));const score=managerScore(tasks);hp.innerHTML=`<div class="home-manager-preview"><div class="home-manager-top"><div><strong style="font-size:13px">${esc(tr(openTasks.length?'Есть несколько вещей, которые стоит закрыть.':'День выглядит спокойно.'))}</strong><div class="program-sub">${esc(tr('Оценка дня:'))} ${score} / 100</div></div><div class="home-manager-stats"><span class="pill">${esc(tr('Питание'))}: ${tm.length} / ${manager.mealTimes.length}</span><span class="pill">${esc(tr('Расходы'))}: ${money(managerTodaySpend())}</span><span class="pill">${esc(tr('Долг к возврату'))}: ${money(managerDebtTotal())}</span></div></div>${openTasks.length?`<div class="list">${openTasks.slice(0,3).map(t=>`<div class="list-item" style="padding:8px 0"><div class="list-main"><div class="list-title">${esc(tr(t.title))}</div><div class="program-sub">${esc(tr(t.text))}</div></div>${t.action==='eat'?`<button class="btn small primary" data-manager-eat="${t.slotIndex}">${esc(tr('Я поел'))}</button>`:`<button class="btn small" data-goto="finance">${esc(tr('Финансы'))}</button>`}</div>`).join('')}</div>`:''}</div>`}}
 function managerLogMeal(slotIndex=null){let idx=slotIndex===null?null:Number(slotIndex);if(idx===null||Number.isNaN(idx)){idx=manager.mealTimes.findIndex((_,i)=>!managerMealMatched(i));if(idx<0)idx=null}const m=idx!=null?manager.mealTimes[idx]:null;meals.push({id:nextId(),date:managerDayKey(),time:new Date().toTimeString().slice(0,5),name:m?.name||'Приём пищи',slotIndex:idx,createdAt:dateTime()});saveAll();renderManager();renderHome();showToast(m?`${m.name} отмечен.`:'Приём пищи отмечен.')}
-function managerSettingsModal(){const rows=manager.mealTimes.map((m,i)=>`<div class="row two" style="align-items:end"><div class="field"><label>Приём ${i+1}</label><input id="mMealName${i}" value="${esc(m.name)}"></div><div class="field"><label>Время</label><input id="mMealTime${i}" type="time" value="${esc(m.time)}"></div></div>`).join('');openModal('manager',`<div class="modal-head"><div><h3>Настройки менеджера</h3><div class="program-sub">Настрой правила под свой режим.</div></div><button class="modal-close" data-close>✕</button></div><div class="form"><div class="manager-settings-grid"><div class="field"><label>Запас после времени еды, мин</label><input id="mGrace" type="number" min="0" max="240" value="${Number(manager.mealGrace??75)}"></div><div class="field"><label>Дневной лимит расходов, ₼</label><input id="mSpend" type="number" min="0" step="1" value="${Number(manager.dailySpendLimit||0)}"></div><div class="field"><label>Порог открытых долгов, ₼</label><input id="mDebt" type="number" min="0" step="1" value="${Number(manager.debtAlertLimit||0)}"></div><div class="field"><label>Браузерные уведомления</label><select id="mNotify"><option value="1" ${manager.notify?'selected':''}>Включены</option><option value="0" ${!manager.notify?'selected':''}>Выключены</option></select></div></div><div class="card" style="padding:13px"><div class="eyebrow">Расписание питания</div><div class="program-sub" style="margin:4px 0 10px">Менеджер не знает факт еды сам по себе, поэтому отмечай её кнопкой «Я поел».</div>${rows}</div><div class="form-actions"><button class="btn" data-close>Отмена</button><button class="btn primary" id="saveManagerSettings">Сохранить настройки</button></div></div>`);$('saveManagerSettings').onclick=()=>{manager.mealGrace=Math.max(0,Math.min(240,Number($('mGrace').value||0)));manager.dailySpendLimit=Math.max(0,Number($('mSpend').value||0));manager.debtAlertLimit=Math.max(0,Number($('mDebt').value||0));manager.notify=$('mNotify').value==='1';const indexed=manager.mealTimes.map((m,i)=>({oldIdx:i,name:$(`mMealName${i}`).value.trim()||`Приём ${i+1}`,time:$(`mMealTime${i}`).value||m.time})).sort((a,b)=>managerTimeMinutes(a.time)-managerTimeMinutes(b.time));const idxMap={};indexed.forEach((item,newIdx)=>{idxMap[item.oldIdx]=newIdx});meals=meals.map(ml=>(ml.date===managerDayKey()&&ml.slotIndex!=null&&idxMap[ml.slotIndex]!=null)?{...ml,slotIndex:idxMap[ml.slotIndex]}:ml);manager.mealTimes=indexed.map(({name,time})=>({name,time}));saveAll();closeModal();renderManager();renderHome();showToast('Настройки менеджера сохранены.')}}
+function managerSettingsModal(){const rows=manager.mealTimes.map((m,i)=>`<div class="row two" style="align-items:end"><div class="field"><label>Приём ${i+1}</label><input id="mMealName${i}" value="${esc(m.name)}"></div><div class="field"><label>Время</label><input id="mMealTime${i}" type="time" value="${esc(m.time)}"></div></div>`).join('');openModal('manager',`<div class="modal-head"><div><h3>Настройки менеджера</h3><div class="program-sub">Настрой правила под свой режим.</div></div><button class="modal-close" data-close>✕</button></div><div class="form"><div class="manager-settings-grid"><div class="field"><label>Запас после времени еды, мин</label><input id="mGrace" type="number" min="0" max="240" value="${Number(manager.mealGrace??75)}"></div><div class="field"><label>Дневной лимит расходов, ₼</label><input id="mSpend" type="number" min="0" step="1" value="${Number(manager.dailySpendLimit||0)}"></div><div class="field"><label>Порог открытых долгов, ₼</label><input id="mDebt" type="number" min="0" step="1" value="${Number(manager.debtAlertLimit||0)}"></div><div class="field"><label>Браузерные уведомления</label><select id="mNotify"><option value="1" ${manager.notify?'selected':''}>Включены</option><option value="0" ${!manager.notify?'selected':''}>Выключены</option></select></div></div><div class="card" style="padding:13px"><div class="eyebrow">Расписание питания</div><div class="program-sub" style="margin:4px 0 10px">Менеджер не знает факт еды сам по себе, поэтому отмечай её кнопкой «Я поел».</div>${rows}</div><div class="form-actions"><button class="btn" data-close>Отмена</button><button class="btn primary" id="saveManagerSettings">Сохранить настройки</button></div></div>`);$('saveManagerSettings').onclick=()=>{manager.mealGrace=Math.max(0,Math.min(240,Number($('mGrace').value||0)));manager.dailySpendLimit=Math.max(0,Number($('mSpend').value||0));manager.debtAlertLimit=Math.max(0,Number($('mDebt').value||0));manager.notify=$('mNotify').value==='1';const indexed=manager.mealTimes.map((m,i)=>({oldIdx:i,name:$(`mMealName${i}`).value.trim()||`Приём ${i+1}`,time:$(`mMealTime${i}`).value||m.time,desc:m.desc||''})).sort((a,b)=>managerTimeMinutes(a.time)-managerTimeMinutes(b.time));const idxMap={};indexed.forEach((item,newIdx)=>{idxMap[item.oldIdx]=newIdx});meals=meals.map(ml=>(ml.date===managerDayKey()&&ml.slotIndex!=null&&idxMap[ml.slotIndex]!=null)?{...ml,slotIndex:idxMap[ml.slotIndex]}:ml);manager.mealTimes=indexed.map(({name,time,desc})=>desc?{name,time,desc}:{name,time});saveAll();closeModal();renderManager();renderHome();showToast('Настройки менеджера сохранены.')}}
 function managerReminderTick(){renderManager();}
 
 function resetNote(){storage.removeItem('md_noteDraft');editingNoteId=null;$('noteText').value='';$('noteCategory').value='Заметка';$('noteColor').value='sage';$('cancelNote').style.display='none'}
@@ -512,6 +524,270 @@ function formatSetSummary(e,unit){
  if(allSame)return `${list.length}×${list[0].reps} · ${list[0].weight} ${u}`;
  return `${list.map(s=>`${s.weight}×${s.reps}`).join(', ')} ${u}`;
 }
+
+// ---------- Smart Text / File Importers ----------
+function normalizeExName(s){return String(s||'').toLowerCase().replace(/[ё]/g,'е').replace(/[^a-zа-яəğıöüçş0-9]+/gi,' ').trim()}
+function detectProgramGroup(text){
+ const t=normalizeExName(text);
+ const rules=[
+  ['Грудь',/груд|жим\s+(?:штанги|гантелей|в\s+смите|лежа|на\s+наклон)|chest|bench|sinə|sine/g],
+  ['Спина',/спин|тяга|подтягиван|широчайш|back|pull\s*up|row|kurək|kurek/g],
+  ['Ноги',/ноги|бедр|присед|ягодиц|квадрицепс|икр|выпад|leg|squat|lunge|ayaq/g],
+  ['Плечи',/плеч|дельт|разведен\w*\s+в\s+сторон|мах|shoulder|delt|çiyin|ciyin/g],
+  ['Руки',/бицепс|трицепс|рук|французский|arm|curl|tricep|bicep/g],
+ ];
+ let best='Всё тело',bestScore=0;
+ for(const [grp,re] of rules){const m=t.match(re);const score=m?m.length:0;if(score>bestScore){bestScore=score;best=grp}}
+ return best;
+}
+function detectProgramStyle(text){
+ const t=normalizeExName(text);
+ if(/crossfit|кроссфит|wod|amrap|emom|табат|tabata|боксер/.test(t))return 'crossfit';
+ if(/сила|силов|strength|5x5|5х5|güc|guc/.test(t))return 'strength';
+ return 'hypertrophy';
+}
+function matchExistingExercise(rawName){
+ const norm=normalizeExName(rawName);
+ if(!norm)return null;
+ let found=exercises.find(e=>normalizeExName(e.name)===norm);
+ if(found)return found;
+ found=exercises.find(e=>{const en=normalizeExName(e.name);return en.length>=4&&(norm.includes(en)||en.includes(norm))});
+ return found||null;
+}
+function parseSetsSpec(spec){
+ if(!spec)return null;
+ const s=String(spec).trim();
+ const out=[];
+ // 1) Pyramid pairs separated by comma / semicolon / slash / pipe: "20кг x 10, 50кг x 10, 80кг x 8" or "20x10, 50x10"
+ if(/[,;|]/.test(s)){
+  const parts=s.split(/[,;|]+/).map(p=>p.trim()).filter(Boolean);
+  for(const p of parts){
+   const m1=p.match(/^(\d+(?:[.,]\d+)?)\s*(?:кг|kg|kq)?\s*[xх×*]\s*(\d+)/i);
+   const m2=p.match(/^(\d+)\s*(?:повт|reps|повторен|тəкр|raz)?\s*[xх×*@на]\s*(\d+(?:[.,]\d+)?)\s*(?:кг|kg|kq)/i);
+   if(m1){out.push({weight:Math.max(0,parseFloat(m1[1].replace(',','.'))),reps:Math.max(1,parseInt(m1[2],10))})}
+   else if(m2){out.push({weight:Math.max(0,parseFloat(m2[2].replace(',','.'))),reps:Math.max(1,parseInt(m2[1],10))})}
+  }
+  if(out.length)return out;
+ }
+ // 2) "4 подхода по 12 80кг" / "3x10 80кг" / "3х10 по 60 кг" / "4x12"
+ const mWords=s.match(/(\d+)\s*(?:подход\w*|сет\w*|sets?)\s*(?:по\s*)?(\d+)(?:\s*(?:повт\w*|reps?))?(?:.*?(\d+(?:[.,]\d+)?)\s*(?:кг|kg|kq))?/i);
+ if(mWords){
+  const sets=Math.min(50,Math.max(1,parseInt(mWords[1],10)));
+  const reps=Math.max(1,parseInt(mWords[2],10));
+  const w=mWords[3]?Math.max(0,parseFloat(mWords[3].replace(',','.'))):0;
+  return Array.from({length:sets},()=>({weight:w,reps}));
+ }
+ const mStd=s.match(/(\d+)\s*[xх×*]\s*(\d+)(?:\s*(?:кг|kg|kq|по|@|-|—)?\s*(\d+(?:[.,]\d+)?)\s*(?:кг|kg|kq)?)?/i);
+ if(mStd){
+  const a=parseFloat(mStd[1]),b=parseInt(mStd[2],10);
+  // Check if explicit weight unit right after first number: "80кг x 10"
+  if(/^\s*\d+(?:[.,]\d+)?\s*(?:кг|kg|kq)\s*[xх×*]/i.test(s)){
+   const mw=s.match(/(\d+(?:[.,]\d+)?)\s*(?:кг|kg|kq)\s*[xх×*]\s*(\d+)/i);
+   if(mw)return [{weight:Math.max(0,parseFloat(mw[1].replace(',','.'))),reps:Math.max(1,parseInt(mw[2],10))}];
+  }
+  const sets=Math.min(50,Math.max(1,Math.floor(a)));
+  const reps=Math.max(1,b);
+  const w=mStd[3]?Math.max(0,parseFloat(mStd[3].replace(',','.'))):0;
+  return Array.from({length:sets},()=>({weight:w,reps}));
+ }
+ // 3) Single set "80 кг 10 повт" or "80 кг на 10"
+ const mSingle=s.match(/(\d+(?:[.,]\d+)?)\s*(?:кг|kg|kq)\s*(?:на|x|х|×|—|-|\s)\s*(\d+)/i);
+ if(mSingle)return [{weight:Math.max(0,parseFloat(mSingle[1].replace(',','.'))),reps:Math.max(1,parseInt(mSingle[2],10))}];
+ return null;
+}
+function parseWorkoutProgramText(rawText,fallbackName=''){
+ const lines=String(rawText||'').replace(/\r\n/g,'\n').split('\n').map(l=>l.trim()).filter(Boolean);
+ let name='',group='',style='',parsedExercises=[],currentEx=null;
+ let explicitGroup=false,explicitStyle=false;
+ for(const rawLine of lines){
+  let line=rawLine.replace(/^[-•*▪︎]\s*/,'').trim();
+  if(!line)continue;
+  // Heading / metadata
+  const mTitle=line.match(/^(?:#{1,3}\s*|программа\s*[:\-—]|название\s*[:\-—]|program\s*[:\-—]|proqram\s*[:\-—])\s*(.+)$/i);
+  if(mTitle&&!name){name=mTitle[1].trim();continue}
+  const mGrp=line.match(/^(?:группа\s*(?:мышц)?|muscle\s*group|əzələ\s*qrupu)\s*[:\-—]\s*(.+)$/i);
+  if(mGrp){group=detectProgramGroup(mGrp[1]);explicitGroup=true;continue}
+  const mSty=line.match(/^(?:стиль|style|stil)\s*[:\-—]\s*(.+)$/i);
+  if(mSty){style=detectProgramStyle(mSty[1]);explicitStyle=true;continue}
+  // Multi-line set row belonging to currentEx: "1 подход: 20 кг x 10" or "Подход 2: 50x10" or "1) 20x10"
+  if(currentEx){
+   const mSetLine=line.match(/^(?:(?:подход|сет|set)\s*\d+\s*[:\-—]?|\d+\s*(?:подход|сет|set)\s*[:\-—]?|\d+\s*[\):]\s*)(.+)$/i);
+   if(mSetLine){
+    const sl=parseSetsSpec(mSetLine[1]);
+    if(sl){currentEx.setList.push(...sl);continue}
+   }
+  }
+  // Extract inline comment after //
+  let comment='';
+  const cIdx=line.indexOf('//');
+  if(cIdx>=0){comment=line.slice(cIdx+2).trim();line=line.slice(0,cIdx).trim()}
+  // Remove leading numbering "1. " or "1) "
+  line=line.replace(/^\d+\s*[.)]\s+/,'').trim();
+  // Try splitting by " — ", " - ", ": "
+  let exName=line,spec='',sepMatch=line.match(/^(.+?)\s*(?:[:—–]|\s-\s)\s*(.+)$/);
+  if(sepMatch){
+   const candidateSpec=parseSetsSpec(sepMatch[2]);
+   if(candidateSpec){exName=sepMatch[1].trim();spec=sepMatch[2].trim()}
+  }
+  let setList=spec?parseSetsSpec(spec):null;
+  if(!setList){
+   // Look for inline sets pattern inside the line without separator (e.g. "Подтягивания 4x12" or "Жим 20x10, 50x10")
+   const mInline=line.match(/^([^\d]+?)\s+(\d+(?:[.,]\d+)?\s*(?:кг|kg|kq)?\s*[xх×*]\s*\d+.*)$/i);
+   if(mInline){
+    const cand=parseSetsSpec(mInline[2]);
+    if(cand){exName=mInline[1].trim();setList=cand}
+   }
+  }
+  if(!setList){
+   // Look for "4 подхода по 12" inline
+   const mW=line.match(/^([^\d]+?)\s+(\d+\s*(?:подход\w*|сет\w*|sets?).*)$/i);
+   if(mW){
+    const cand=parseSetsSpec(mW[2]);
+    if(cand){exName=mW[1].trim();setList=cand}
+   }
+  }
+  // If line has a trailing parenthetical comment like "(свой вес)"
+  const mParen=exName.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
+  if(mParen){exName=mParen[1].trim();comment=comment?`${comment}; ${mParen[2].trim()}`:mParen[2].trim()}
+  if(setList&&exName.length>=2){
+   const matched=matchExistingExercise(exName);
+   const cleanName=matched?matched.name:exName;
+   const exGroup=matched?matched.group:detectProgramGroup(exName);
+   currentEx={exerciseId:matched?matched.id:null,name:cleanName,group:exGroup,isNew:!matched,setList,sets:setList.length,weight:Math.max(...setList.map(s=>s.weight)),reps:setList[0].reps,comment};
+   parsedExercises.push(currentEx);
+  }else if(!name&&!parsedExercises.length&&line.length<=60){
+   name=line;
+  }else if(line.length>=3&&!/^(?:отдых|rest|istirahət)/i.test(line)){
+   // Potential exercise heading for multi-line sets that follow
+   const matched=matchExistingExercise(exName);
+   if(matched||lines.some(nl=>/подход|сет|set/i.test(nl))){
+    currentEx={exerciseId:matched?matched.id:null,name:matched?matched.name:exName,group:matched?matched.group:detectProgramGroup(exName),isNew:!matched,setList:[],sets:0,weight:0,reps:10,comment};
+    parsedExercises.push(currentEx);
+   }
+  }
+ }
+ // Drop empty multi-line headers that ended up with 0 sets (default to 3x10 only if matched)
+ parsedExercises=parsedExercises.filter(e=>{if(e.setList.length)return true;if(!e.isNew){e.setList=[{weight:0,reps:10},{weight:0,reps:10},{weight:0,reps:10}];e.sets=3;e.reps=10;return true}return false});
+ parsedExercises.forEach(e=>{e.sets=e.setList.length;e.weight=Math.max(0,...e.setList.map(s=>s.weight));e.reps=e.setList[0]?.reps||10});
+ if(!name)name=fallbackName||tr('Новая программа');
+ if(!explicitGroup)group=detectProgramGroup(name+' '+name+' '+parsedExercises.map(e=>e.group+' '+e.name).join(' '));
+ if(!explicitStyle)style=detectProgramStyle(rawText);
+ return {name,group,style,exercises:parsedExercises};
+}
+function materializeParsedProgram(parsed,addNewToCatalog=true){
+ const finalEx=parsed.exercises.map(e=>{
+  let exId=e.exerciseId;
+  if(!exId){
+   const existing=matchExistingExercise(e.name);
+   if(existing)exId=existing.id;
+   else{
+    exId=nextId();
+    if(addNewToCatalog)exercises.push({id:exId,name:e.name,group:e.group||'Другое',custom:true});
+   }
+  }
+  const sl=getSetList(e);
+  return {exerciseId:exId,name:e.name,group:e.group||'Другое',sets:sl.length,weight:Math.max(0,...sl.map(s=>s.weight)),reps:sl[0]?.reps||10,setList:sl,comment:e.comment||''};
+ });
+ return {id:nextId(),name:parsed.name||tr('Новая программа'),group:parsed.group||'Всё тело',style:parsed.style||'hypertrophy',hyperWork:45,crossWork:180,crossRest:60,exercises:finalEx,updatedAt:dateTime()};
+}
+function openImportProgramModal(){
+ let currentParsed=null,fileBaseName='';
+ openModal('importProgram',`<div class="modal-head"><div><h3>${esc(tr('Импорт программы из текста'))}</h3><div class="program-sub">${esc(tr('Загрузи .txt/.md файл или вставь готовый текст — упражнения и пирамида весов расставятся сами.'))}</div></div><button class="modal-close" data-close>✕</button></div><div class="form"><div class="field"><label>${esc(tr('Файл (.txt, .md)'))}</label><input id="impProgFile" type="file" accept=".txt,.md,.text,text/plain,text/markdown"></div><div class="field"><label>${esc(tr('Или вставь текст программы'))}</label><textarea id="impProgText" style="min-height:140px" placeholder="Программа: Грудь пирамида&#10;1. Жим штанги лёжа: 20кг x 10, 50кг x 10, 80кг x 8&#10;2. Жим гантелей на наклонной — 4x12 20кг&#10;3. Разведения гантелей 3x15 12кг"></textarea></div><label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:11px"><input id="impProgAddCatalog" type="checkbox" checked> ${esc(tr('Добавлять новые упражнения в каталог'))}</label><div id="impProgPreview"><div class="hint">${esc(tr('Вставь текст или выбери файл, чтобы увидеть предпросмотр.'))}</div></div><div class="form-actions"><button class="btn" data-close>${esc(tr('Отмена'))}</button><button class="btn" id="impProgEditBtn" disabled>${esc(tr('Открыть в редакторе'))}</button><button class="btn primary" id="impProgSaveBtn" disabled>${esc(tr('Сохранить сразу'))}</button></div></div>`);
+ const updatePreview=()=>{
+  const raw=$('impProgText').value.trim();
+  if(!raw){currentParsed=null;$('impProgPreview').innerHTML=`<div class="hint">${esc(tr('Вставь текст или выбери файл, чтобы увидеть предпросмотр.'))}</div>`;$('impProgEditBtn').disabled=true;$('impProgSaveBtn').disabled=true;return}
+  currentParsed=parseWorkoutProgramText(raw,fileBaseName);
+  const hasEx=currentParsed.exercises.length>0;
+  $('impProgEditBtn').disabled=!hasEx;$('impProgSaveBtn').disabled=!hasEx;
+  $('impProgPreview').innerHTML=hasEx?`<div class="card" style="padding:11px"><div class="eyebrow">${esc(tr('Распознано'))}</div><div class="import-meta"><span class="pill user-content">${esc(currentParsed.name)}</span><span class="pill">${esc(trData(currentParsed.group))}</span><span class="pill">${esc(tr(styleName(currentParsed.style)))}</span><span class="pill">${currentParsed.exercises.length} ${esc(tr('Упражнения'))}</span></div><div class="import-preview">${currentParsed.exercises.map((e,i)=>`<div class="import-row"><strong class="user-content">${i+1}. ${esc(exerciseLabel(e.name))} ${e.isNew?`<span class="badge">${esc(tr('новое'))}</span>`:''}</strong><span>${esc(formatSetSummary(e))}${e.comment?` · ${esc(e.comment)}`:''}</span></div>`).join('')}</div></div>`:`<div class="notice due">${esc(tr('Не удалось распознать упражнения. Пример строки: Жим штанги лёжа: 20кг x 10, 50кг x 10, 80кг x 8'))}</div>`;
+ };
+ $('impProgText').oninput=updatePreview;
+ $('impProgFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;fileBaseName=f.name.replace(/\.[^.]+$/,'').trim();try{$('impProgText').value=await f.text();updatePreview()}catch{showToast('Не удалось прочитать файл.')}};
+ $('impProgSaveBtn').onclick=()=>{if(!currentParsed?.exercises.length)return;const p=materializeParsedProgram(currentParsed,$('impProgAddCatalog').checked);programs.unshift(p);saveAll();closeModal();renderWorkout();showToast('Программа импортирована и сохранена.');trackClick('item','program:'+p.id,p.name)};
+ $('impProgEditBtn').onclick=()=>{if(!currentParsed?.exercises.length)return;const p=materializeParsedProgram(currentParsed,$('impProgAddCatalog').checked);p.id=null;closeModal();programModal(p)};
+}
+
+function defaultMealTimeByName(name){
+ const n=normalizeExName(name);
+ if(/завтрак|breakfast|səhər|seher/.test(n))return '08:00';
+ if(/второй завтрак|перекус|snack|ara yem/.test(n)&&!/полдник|afternoon/.test(n))return '11:00';
+ if(/обед|lunch|nahar/.test(n))return '14:00';
+ if(/полдник|afternoon/.test(n))return '17:00';
+ if(/ужин|dinner|şam|sam/.test(n))return '20:00';
+ return '';
+}
+function canonicalMealName(name){
+ const n=normalizeExName(name);
+ if(/завтрак|breakfast|səhər|seher/.test(n)&&!/второй/.test(n))return 'Завтрак';
+ if(/полдник|afternoon/.test(n))return 'Полдник';
+ if(/перекус|snack|ara yem/.test(n))return 'Перекус';
+ if(/обед|lunch|nahar/.test(n))return 'Обед';
+ if(/ужин|dinner|şam|sam/.test(n))return 'Ужин';
+ return String(name||'').trim();
+}
+function parseMealPlanText(rawText){
+ const lines=String(rawText||'').replace(/\r\n/g,'\n').split('\n').map(l=>l.trim()).filter(Boolean);
+ const mealsOut=[];let cur=null;
+ const timeRe=/(\d{1,2})\s*[:.]\s*(\d{2})/;
+ const mealWordRe=/^(завтрак|второй завтрак|перекус|обед|полдник|ужин|breakfast|snack|lunch|afternoon snack|dinner|səhər yeməyi|ara yeməyi|nahar|şam yeməyi)(?=$|[\s:,\-—–(])/i;
+ for(const rawLine of lines){
+  const isBullet=/^[-•*▪︎]\s+/.test(rawLine);
+  let line=rawLine.replace(/^[-•*▪︎]\s*/,'').replace(/^\d+\s*[.)]\s+/,'').trim();
+  if(!line||/^#{1,3}\s+/.test(line))continue;
+  // Detect time anywhere in header part (start or inside parentheses)
+  let time='',rest=line;
+  const mTimeStart=line.match(/^(\d{1,2})\s*[:.]\s*(\d{2})\s*[:\-—–]?\s*(.*)$/);
+  const mTimeParen=line.match(/\(\s*(\d{1,2})\s*[:.]\s*(\d{2})\s*\)/);
+  if(mTimeStart){
+   time=`${String(Number(mTimeStart[1])).padStart(2,'0')}:${mTimeStart[2]}`;
+   rest=mTimeStart[3].trim();
+  }else if(mTimeParen){
+   time=`${String(Number(mTimeParen[1])).padStart(2,'0')}:${mTimeParen[2]}`;
+   rest=line.replace(mTimeParen[0],'').trim();
+  }
+  const mWord=rest.match(mealWordRe);
+  if((time&&!isBullet)||mWord){
+   let mName='',desc='';
+   if(mWord){
+    mName=canonicalMealName(mWord[1]);
+    desc=rest.slice(mWord[0].length).replace(/^[\s:,\-—–]+/,'').trim();
+   }else{
+    const sep=rest.match(/^([^:,\-—–]{2,30})\s*[:\-—–]\s*(.+)$/);
+    if(sep){mName=canonicalMealName(sep[1]);desc=sep[2].trim()}
+    else{mName=rest.slice(0,30).trim();desc=rest.length>30?rest:''}
+   }
+   if(!time)time=defaultMealTimeByName(mName)||'12:00';
+   if(!mName)mName=`Приём ${mealsOut.length+1}`;
+   cur={time,name:mName,desc};
+   mealsOut.push(cur);
+  }else if(cur){
+   cur.desc=cur.desc?`${cur.desc}; ${line}`:line;
+  }
+ }
+ return mealsOut.filter(m=>timeRe.test(m.time)).sort((a,b)=>managerTimeMinutes(a.time)-managerTimeMinutes(b.time));
+}
+function openImportMealPlanModal(){
+ let parsed=[];
+ openModal('importMeals',`<div class="modal-head"><div><h3>${esc(tr('Импорт плана питания'))}</h3><div class="program-sub">${esc(tr('Загрузи .txt/.md файл или вставь меню — завтрак, обед, ужин и время расставятся сами.'))}</div></div><button class="modal-close" data-close>✕</button></div><div class="form"><div class="field"><label>${esc(tr('Файл (.txt, .md)'))}</label><input id="impMealFile" type="file" accept=".txt,.md,.text,text/plain,text/markdown"></div><div class="field"><label>${esc(tr('Или вставь меню'))}</label><textarea id="impMealText" style="min-height:140px" placeholder="08:00 Завтрак: Овсянка 80г, 3 яйца, банан&#10;11:00 Перекус: Протеин + яблоко&#10;14:00 Обед: Куриная грудка 200г, рис 150г, салат&#10;17:00 Полдник: Творог 200г&#10;20:00 Ужин: Рыба 200г, овощи"></textarea></div><div id="impMealPreview"><div class="hint">${esc(tr('Вставь меню или выбери файл, чтобы увидеть предпросмотр.'))}</div></div><div class="form-actions"><button class="btn" data-close>${esc(tr('Отмена'))}</button><button class="btn primary" id="impMealSaveBtn" disabled>${esc(tr('Применить расписание'))}</button></div></div>`);
+ const updatePreview=()=>{
+  const raw=$('impMealText').value.trim();
+  if(!raw){parsed=[];$('impMealPreview').innerHTML=`<div class="hint">${esc(tr('Вставь меню или выбери файл, чтобы увидеть предпросмотр.'))}</div>`;$('impMealSaveBtn').disabled=true;return}
+  parsed=parseMealPlanText(raw);
+  $('impMealSaveBtn').disabled=!parsed.length;
+  $('impMealPreview').innerHTML=parsed.length?`<div class="card" style="padding:11px"><div class="eyebrow">${esc(tr('Распознано приёмов'))}: ${parsed.length}</div><div class="import-preview">${parsed.map(m=>`<div class="import-row"><strong>${esc(m.time)} · <span class="user-content">${esc(mealLabel(m.name))}</span></strong>${m.desc?`<span class="user-content">${esc(m.desc)}</span>`:''}</div>`).join('')}</div></div>`:`<div class="notice due">${esc(tr('Не удалось распознать приёмы пищи. Пример: 08:00 Завтрак: Овсянка и яйца'))}</div>`;
+ };
+ $('impMealText').oninput=updatePreview;
+ $('impMealFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{$('impMealText').value=await f.text();updatePreview()}catch{showToast('Не удалось прочитать файл.')}};
+ $('impMealSaveBtn').onclick=()=>{
+  if(!parsed.length)return;
+  manager.mealTimes=parsed.map(m=>({time:m.time,name:m.name,desc:m.desc||''}));
+  // Remap today's already logged meals by matching meal name so check-ins stay accurate
+  const today=managerDayKey();
+  meals=meals.map(ml=>{if(ml.date!==today)return ml;const idx=manager.mealTimes.findIndex(mt=>normalizeExName(mt.name)===normalizeExName(ml.name));return idx>=0?{...ml,slotIndex:idx}:{...ml,slotIndex:null}});
+  saveAll();closeModal();renderManager();renderHome();showToast('План питания применён.');
+ };
+}
+
 function addPicked(e){if(pickedExercises.some(x=>x.exerciseId===e.id)){showToast('Это упражнение уже есть в программе.');return}pickedExercises.push({exerciseId:e.id,name:e.name,group:e.group,sets:3,weight:0,reps:10,setList:[{weight:0,reps:10},{weight:0,reps:10},{weight:0,reps:10}],comment:''});closeModal();renderPickedExercises()}
 function renderPickedExercises(){
  const el=$('pickedExercises');if(!el)return;
@@ -852,7 +1128,7 @@ function registerDiaryServiceWorker(){if('serviceWorker' in navigator&&(location
 async function clearAll(){if(!confirm(tr('Удалить абсолютно все локальные данные дневника?')))return;try{await clearFileStore()}catch{warnStorage();return}Object.values(KEY).forEach(k=>storage.removeItem(k));currentLang='ru';document.documentElement.lang='ru';document.body.classList.remove('light');setIcon('themeBtn','sun');notes=[];workouts=[];finance=[];debts=[];programs=[];exercises=[...defaultExercises];plans=[];folders=[{id:1,name:'Мои материалы',createdAt:Date.now()}];libraryItems=[];clicks={};manager={enabled:true,mealTimes:[{time:'08:00',name:'Завтрак'},{time:'11:00',name:'Перекус'},{time:'14:00',name:'Обед'},{time:'17:00',name:'Полдник'},{time:'20:00',name:'Ужин'}],mealGrace:75,dailySpendLimit:100,debtAlertLimit:1000,notify:true,done:{},notified:{}};meals=[];workoutSessions=[];accounts=normalizeAccounts({cash:0,salary:0,creditLimit:500,creditDebt:0});selectedFolderId=1;selectedPage='home';selectedWorkoutTab='log';selectedFinanceFilter='all';editingNoteId=null;editingProgramId=null;pickedExercises=[];modalStack=[];calendarCursor=new Date();calendarCursor.setDate(1);selectedPlanDate=isoDate(new Date());if($('searchInput'))$('searchInput').value='';resetNote();try{Object.keys(sessionStorage).filter(k=>/^notified_[0-9]+_/.test(k)).forEach(k=>sessionStorage.removeItem(k))}catch{}stopRunner();openWorkoutTab('log');resetForms();saveAll();renderAll();openPage('home',false);$('langSelect').value='ru';applyLanguage();showToast('Данные сброшены.')}
 
 // Events
-$('menuBtn').onclick=openMenu;$('sidebarClose').onclick=closeMenu;$('overlay').onclick=closeMenu;document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>openPage(b.dataset.page));$('searchBtn').onclick=()=>{$('searchPanel').classList.add('open');$('searchInput').focus();searchAll()};$('closeSearch').onclick=()=>$('searchPanel').classList.remove('open');$('searchInput').oninput=searchAll;$('themeBtn').onclick=()=>{document.body.classList.toggle('light');storage.setItem(KEY.theme,document.body.classList.contains('light')?'light':'dark');setIcon('themeBtn',document.body.classList.contains('light')?'moon':'sun')};$('saveNote').onclick=saveNote;$('cancelNote').onclick=resetNote;$('saveWorkoutLog').onclick=saveWorkoutLog;$('finishWorkoutBtn').onclick=()=>openFinishWorkoutModal(false);$('runnerFinish').onclick=()=>openFinishWorkoutModal(true);$('addExerciseBtn').onclick=addExerciseModal;$('addProgramBtn').onclick=()=>programModal();$('runnerToggle').onclick=toggleRunner;$('runnerPrev').onclick=prevRunner;$('runnerStop').onclick=()=>{stopRunner();openWorkoutTab('programs')};$('applyFinance').onclick=applyFinance;$('editCreditBtn').onclick=openCreditSettings;$('creditSettingsBtn').onclick=openCreditSettings;$('addDebtBtn').onclick=addDebtModal;$('notifyBtn').onclick=requestNotifications;$('managerNotifyBtn').onclick=requestNotifications;$('managerSettingsBtn').onclick=managerSettingsModal;$('managerEatNowBtn').onclick=()=>managerLogMeal(null);$('addLibraryFolder').onclick=addFolderModal;$('addLibraryItem').onclick=addLibraryModal;$('newPlanBtn').onclick=()=>openPlanModal(selectedPlanDate);$('calPrev').onclick=()=>{calendarCursor.setMonth(calendarCursor.getMonth()-1);selectedPlanDate=isoDate(calendarCursor);renderCalendar()};$('calNext').onclick=()=>{calendarCursor.setMonth(calendarCursor.getMonth()+1);selectedPlanDate=isoDate(calendarCursor);renderCalendar()};$('calToday').onclick=()=>{calendarCursor=new Date();calendarCursor.setDate(1);selectedPlanDate=isoDate(new Date());renderCalendar()};$('calMonthInput').onchange=()=>{const v=$('calMonthInput').value;if(!v)return;const [yy,mm]=v.split('-').map(Number);if(yy&&mm){calendarCursor=new Date(yy,mm-1,1);selectedPlanDate=isoDate(calendarCursor);renderCalendar()}};$('exportBtn').onclick=exportData;$('importFile').onchange=importData;$('clearAll').onclick=clearAll;$('shareBackupBtn').onclick=shareBackupToPhone;$('installAppBtn').onclick=installDiaryApp;
+$('menuBtn').onclick=openMenu;$('sidebarClose').onclick=closeMenu;$('overlay').onclick=closeMenu;document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>openPage(b.dataset.page));$('searchBtn').onclick=()=>{$('searchPanel').classList.add('open');$('searchInput').focus();searchAll()};$('closeSearch').onclick=()=>$('searchPanel').classList.remove('open');$('searchInput').oninput=searchAll;$('themeBtn').onclick=()=>{document.body.classList.toggle('light');storage.setItem(KEY.theme,document.body.classList.contains('light')?'light':'dark');setIcon('themeBtn',document.body.classList.contains('light')?'moon':'sun')};$('saveNote').onclick=saveNote;$('cancelNote').onclick=resetNote;$('saveWorkoutLog').onclick=saveWorkoutLog;$('finishWorkoutBtn').onclick=()=>openFinishWorkoutModal(false);$('runnerFinish').onclick=()=>openFinishWorkoutModal(true);$('addExerciseBtn').onclick=addExerciseModal;$('addProgramBtn').onclick=()=>programModal();$('importProgramBtn').onclick=openImportProgramModal;$('runnerToggle').onclick=toggleRunner;$('runnerPrev').onclick=prevRunner;$('runnerStop').onclick=()=>{stopRunner();openWorkoutTab('programs')};$('applyFinance').onclick=applyFinance;$('editCreditBtn').onclick=openCreditSettings;$('creditSettingsBtn').onclick=openCreditSettings;$('addDebtBtn').onclick=addDebtModal;$('notifyBtn').onclick=requestNotifications;$('managerNotifyBtn').onclick=requestNotifications;$('managerSettingsBtn').onclick=managerSettingsModal;$('managerEatNowBtn').onclick=()=>managerLogMeal(null);$('importMealPlanBtn').onclick=openImportMealPlanModal;$('addLibraryFolder').onclick=addFolderModal;$('addLibraryItem').onclick=addLibraryModal;$('newPlanBtn').onclick=()=>openPlanModal(selectedPlanDate);$('calPrev').onclick=()=>{calendarCursor.setMonth(calendarCursor.getMonth()-1);selectedPlanDate=isoDate(calendarCursor);renderCalendar()};$('calNext').onclick=()=>{calendarCursor.setMonth(calendarCursor.getMonth()+1);selectedPlanDate=isoDate(calendarCursor);renderCalendar()};$('calToday').onclick=()=>{calendarCursor=new Date();calendarCursor.setDate(1);selectedPlanDate=isoDate(new Date());renderCalendar()};$('calMonthInput').onchange=()=>{const v=$('calMonthInput').value;if(!v)return;const [yy,mm]=v.split('-').map(Number);if(yy&&mm){calendarCursor=new Date(yy,mm-1,1);selectedPlanDate=isoDate(calendarCursor);renderCalendar()}};$('exportBtn').onclick=exportData;$('importFile').onchange=importData;$('clearAll').onclick=clearAll;$('shareBackupBtn').onclick=shareBackupToPhone;$('installAppBtn').onclick=installDiaryApp;
 document.querySelectorAll('[data-wtab]').forEach(b=>b.onclick=()=>openWorkoutTab(b.dataset.wtab));
 document.addEventListener('input',e=>{const input=e.target;if(input.matches('[data-pidx][data-sidx][data-skey]')){const idx=Number(input.dataset.pidx),sidx=Number(input.dataset.sidx),skey=input.dataset.skey;if(!pickedExercises[idx])return;if(!Array.isArray(pickedExercises[idx].setList))pickedExercises[idx].setList=getSetList(pickedExercises[idx]);if(!pickedExercises[idx].setList[sidx])return;const val=Number(input.value);pickedExercises[idx].setList[sidx][skey]=Number.isFinite(val)?val:0;return}if(input.matches('[data-pidx][data-key]')){const idx=Number(input.dataset.pidx),key=input.dataset.key;if(!pickedExercises[idx])return;const val=key==='comment'?input.value:Number(input.value);pickedExercises[idx][key]=key==='comment'?val:(Number.isFinite(val)?val:0);const p={style:$('programStyle')?.value||'hypertrophy',hyperWork:numberOr($('hyperWork')?.value,45),crossWork:numberOr($('crossWork')?.value,180),crossRest:numberOr($('crossRest')?.value,60),exercises:pickedExercises};if($('programDurationPreview'))$('programDurationPreview').textContent=fmtSec(programDuration(p));return}if(['hyperWork','crossWork','crossRest'].includes(input.id)&&$('programDurationPreview')){const p={style:$('programStyle')?.value||'hypertrophy',hyperWork:numberOr($('hyperWork')?.value,45),crossWork:numberOr($('crossWork')?.value,180),crossRest:numberOr($('crossRest')?.value,60),exercises:pickedExercises};$('programDurationPreview').textContent=fmtSec(programDuration(p));}});
 
@@ -1039,6 +1315,26 @@ I18N.az['Повторы']='Təkrar';I18N.en['Повторы']='Reps';
 I18N.az['Удалить подход']='Seti sil';I18N.en['Удалить подход']='Remove set';
 I18N.az['Оставь хотя бы один подход.']='Ən azı bir set saxla.';I18N.en['Оставь хотя бы один подход.']='Keep at least one set.';
 I18N.az['Проверь вес и повторения в каждом подходе: повторения от 1 (целое число), вес не может быть отрицательным.']='Hər setdə çəki və təkrarları yoxla: təkrarlar 1-dən (tam ədəd), çəki mənfi ola bilməz.';I18N.en['Проверь вес и повторения в каждом подходе: повторения от 1 (целое число), вес не может быть отрицательным.']='Check weight and reps in every set: reps must be a whole number >= 1, weight cannot be negative.';
+I18N.az['+ Из текста / файла']='+ Mətndən / fayldan';I18N.en['+ Из текста / файла']='+ From text / file';
+I18N.az['Импорт меню']='Menyu idxalı';I18N.en['Импорт меню']='Import menu';
+I18N.az['Импорт программы из текста']='Mətndən proqram idxalı';I18N.en['Импорт программы из текста']='Import program from text';
+I18N.az['Загрузи .txt/.md файл или вставь готовый текст — упражнения и пирамида весов расставятся сами.']='.txt/.md fayl yüklə və ya mətni yapışdır — məşqlər və çəki piramidası özü düzüləcək.';I18N.en['Загрузи .txt/.md файл или вставь готовый текст — упражнения и пирамида весов расставятся сами.']='Upload a .txt/.md file or paste text — exercises and pyramid weights will be arranged automatically.';
+I18N.az['Файл (.txt, .md)']='Fayl (.txt, .md)';I18N.en['Файл (.txt, .md)']='File (.txt, .md)';
+I18N.az['Или вставь текст программы']='Və ya proqram mətnini yapışdır';I18N.en['Или вставь текст программы']='Or paste program text';
+I18N.az['Добавлять новые упражнения в каталог']='Yeni məşqləri kataloqa əlavə et';I18N.en['Добавлять новые упражнения в каталог']='Add new exercises to catalog';
+I18N.az['Открыть в редакторе']='Redaktorda aç';I18N.en['Открыть в редакторе']='Open in editor';
+I18N.az['Сохранить сразу']='Dərhal saxla';I18N.en['Сохранить сразу']='Save now';
+I18N.az['Распознано']='Tanındı';I18N.en['Распознано']='Detected';
+I18N.az['новое']='yeni';I18N.en['новое']='new';
+I18N.az['Программа импортирована и сохранена.']='Proqram idxal olundu və saxlanıldı.';I18N.en['Программа импортирована и сохранена.']='Program imported and saved.';
+I18N.az['Импорт плана питания']='Qidalanma planı idxalı';I18N.en['Импорт плана питания']='Import meal plan';
+I18N.az['Загрузи .txt/.md файл или вставь меню — завтрак, обед, ужин и время расставятся сами.']='.txt/.md fayl yüklə və ya menyunu yapışdır — səhər yeməyi, nahar, şam və vaxtlar özü düzüləcək.';I18N.en['Загрузи .txt/.md файл или вставь меню — завтрак, обед, ужин и время расставятся сами.']='Upload a .txt/.md file or paste your menu — breakfast, lunch, dinner and times will be arranged automatically.';
+I18N.az['Или вставь меню']='Və ya menyunu yapışdır';I18N.en['Или вставь меню']='Or paste menu';
+I18N.az['Применить расписание']='Cədvəli tətbiq et';I18N.en['Применить расписание']='Apply schedule';
+I18N.az['Распознано приёмов']='Tanınan qida qəbulu';I18N.en['Распознано приёмов']='Detected meals';
+I18N.az['План питания применён.']='Qidalanma planı tətbiq olundu.';I18N.en['План питания применён.']='Meal plan applied.';
+I18N.az['Вставь текст или выбери файл, чтобы увидеть предпросмотр.']='Önizləmə üçün mətn yapışdır və ya fayl seç.';I18N.en['Вставь текст или выбери файл, чтобы увидеть предпросмотр.']='Paste text or choose a file to see a preview.';
+I18N.az['Вставь меню или выбери файл, чтобы увидеть предпросмотр.']='Önizləmə üçün menyunu yapışdır və ya fayl seç.';I18N.en['Вставь меню или выбери файл, чтобы увидеть предпросмотр.']='Paste a menu or choose a file to see a preview.';
 I18N.az['Запись тренировки удалена.']='Məşq qeydi silindi.';I18N.en['Запись тренировки удалена.']='Workout session deleted.';
 I18N.az['Тренировки за день']='Günün məşqləri';I18N.en['Тренировки за день']='Workouts for the day';
 I18N.az['Питание за день']='Günün qidalanması';I18N.en['Питание за день']='Meals for the day';
