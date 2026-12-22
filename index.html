@@ -554,43 +554,79 @@ function matchExistingExercise(rawName){
  found=exercises.find(e=>{const en=normalizeExName(e.name);return en.length>=4&&(norm.includes(en)||en.includes(norm))});
  return found||null;
 }
-function parseSetsSpec(spec){
+function parseSingleSetBullet(rawLine,prevReps=10){
+ let s=String(rawLine||'').trim();
+ if(!s)return null;
+ // Optional repeat multiplier at end: "(2 подхода)", "(3 сета)", "(2 sets)"
+ let repeat=1;
+ const mRep=s.match(/\(\s*(\d+)\s*(?:подход[а-яё]*|сет[а-яё]*|sets?)\s*\)\s*$/i);
+ if(mRep){repeat=Math.min(50,Math.max(1,parseInt(mRep[1],10)));s=s.slice(0,mRep.index).trim()}
+ // Strip inline parenthetical notes like "(на каждую сторону)" so "30 кг (на каждую сторону) × 12" parses cleanly
+ const sNoParen=s.replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim();
+ // Pattern A: "35 кг × 3 подхода" (weight × N sets without explicit reps)
+ const mWeightSets=sNoParen.match(/^(\d+(?:[.,]\d+)?)\s*(?:кг|kg|kq)?\s*[xх×*]\s*(\d+)\s*(?:подход[а-яё]*|сет[а-яё]*|sets?)(?=$|[\s,.;:()\-—])/i);
+ if(mWeightSets){
+  const w=Math.max(0,parseFloat(mWeightSets[1].replace(',','.')));
+  const cnt=Math.min(50,Math.max(1,parseInt(mWeightSets[2],10)));
+  const r=Math.max(1,parseInt(prevReps,10)||10);
+  return Array.from({length:cnt},()=>({weight:w,reps:r}));
+ }
+ // Pattern B: "12.5 кг × 15" / "30 кг × 12" / "40x10"
+ const mWR=sNoParen.match(/^(\d+(?:[.,]\d+)?)\s*(?:кг|kg|kq)?\s*[xх×*]\s*(\d+)(?:\s*(?:повт[а-яё]*|reps?|раз[а-яё]*))?$/i);
+ if(mWR){
+  const w=Math.max(0,parseFloat(mWR[1].replace(',','.')));
+  const r=Math.max(1,parseInt(mWR[2],10));
+  return Array.from({length:repeat},()=>({weight:w,reps:r}));
+ }
+ return null;
+}
+function parseSetsSpec(spec,prevReps=10){
  if(!spec)return null;
  const s=String(spec).trim();
  const out=[];
- // 1) Pyramid pairs separated by comma / semicolon / slash / pipe: "20кг x 10, 50кг x 10, 80кг x 8" or "20x10, 50x10"
+ // 1) Pyramid pairs separated by comma / semicolon / pipe: "20кг x 10, 50кг x 10, 80кг x 8"
  if(/[,;|]/.test(s)){
   const parts=s.split(/[,;|]+/).map(p=>p.trim()).filter(Boolean);
+  let lastR=prevReps;
   for(const p of parts){
-   const m1=p.match(/^(\d+(?:[.,]\d+)?)\s*(?:кг|kg|kq)?\s*[xх×*]\s*(\d+)/i);
+   const b=parseSingleSetBullet(p,lastR);
+   if(b){out.push(...b);lastR=b[b.length-1].reps;continue}
    const m2=p.match(/^(\d+)\s*(?:повт|reps|повторен|тəкр|raz)?\s*[xх×*@на]\s*(\d+(?:[.,]\d+)?)\s*(?:кг|kg|kq)/i);
-   if(m1){out.push({weight:Math.max(0,parseFloat(m1[1].replace(',','.'))),reps:Math.max(1,parseInt(m1[2],10))})}
-   else if(m2){out.push({weight:Math.max(0,parseFloat(m2[2].replace(',','.'))),reps:Math.max(1,parseInt(m2[1],10))})}
+   if(m2){const r=Math.max(1,parseInt(m2[1],10)),w=Math.max(0,parseFloat(m2[2].replace(',','.')));out.push({weight:w,reps:r});lastR=r}
   }
   if(out.length)return out;
  }
- // 2) "4 подхода по 12 80кг" / "3x10 80кг" / "3х10 по 60 кг" / "4x12"
- const mWords=s.match(/(\d+)\s*(?:подход\w*|сет\w*|sets?)\s*(?:по\s*)?(\d+)(?:\s*(?:повт\w*|reps?))?(?:.*?(\d+(?:[.,]\d+)?)\s*(?:кг|kg|kq))?/i);
+ // 2) Single bullet format including "(2 подхода)", "(на каждую сторону)", "35 кг × 3 подхода"
+ const singleBullet=parseSingleSetBullet(s,prevReps);
+ if(singleBullet){
+  // Distinguish "4x12" (sets x reps without weight unit) vs "40кг x 12" (weight x reps)
+  const hasUnit=/(?:кг|kg|kq)/i.test(s);
+  const hasRepeat=/подход|сет|set/i.test(s);
+  const firstNum=parseFloat(s.replace(',','.'));
+  if(!hasUnit&&!hasRepeat&&Number.isInteger(firstNum)&&firstNum>=1&&firstNum<=8&&/^\d+\s*[xх×*]\s*\d+$/.test(s)){
+   const m=s.match(/^(\d+)\s*[xх×*]\s*(\d+)$/);
+   const sets=Math.max(1,parseInt(m[1],10)),reps=Math.max(1,parseInt(m[2],10));
+   return Array.from({length:sets},()=>({weight:0,reps}));
+  }
+  return singleBullet;
+ }
+ // 3) "4 подхода по 12 80кг"
+ const mWords=s.match(/(\d+)\s*(?:подход[а-яё]*|сет[а-яё]*|sets?)\s*(?:по\s*)?(\d+)(?:\s*(?:повт[а-яё]*|reps?))?(?:.*?(\d+(?:[.,]\d+)?)\s*(?:кг|kg|kq))?/i);
  if(mWords){
   const sets=Math.min(50,Math.max(1,parseInt(mWords[1],10)));
   const reps=Math.max(1,parseInt(mWords[2],10));
   const w=mWords[3]?Math.max(0,parseFloat(mWords[3].replace(',','.'))):0;
   return Array.from({length:sets},()=>({weight:w,reps}));
  }
+ // 4) "4x12 80кг"
  const mStd=s.match(/(\d+)\s*[xх×*]\s*(\d+)(?:\s*(?:кг|kg|kq|по|@|-|—)?\s*(\d+(?:[.,]\d+)?)\s*(?:кг|kg|kq)?)?/i);
  if(mStd){
-  const a=parseFloat(mStd[1]),b=parseInt(mStd[2],10);
-  // Check if explicit weight unit right after first number: "80кг x 10"
-  if(/^\s*\d+(?:[.,]\d+)?\s*(?:кг|kg|kq)\s*[xх×*]/i.test(s)){
-   const mw=s.match(/(\d+(?:[.,]\d+)?)\s*(?:кг|kg|kq)\s*[xх×*]\s*(\d+)/i);
-   if(mw)return [{weight:Math.max(0,parseFloat(mw[1].replace(',','.'))),reps:Math.max(1,parseInt(mw[2],10))}];
-  }
-  const sets=Math.min(50,Math.max(1,Math.floor(a)));
-  const reps=Math.max(1,b);
+  const sets=Math.min(50,Math.max(1,Math.floor(parseFloat(mStd[1]))));
+  const reps=Math.max(1,parseInt(mStd[2],10));
   const w=mStd[3]?Math.max(0,parseFloat(mStd[3].replace(',','.'))):0;
   return Array.from({length:sets},()=>({weight:w,reps}));
  }
- // 3) Single set "80 кг 10 повт" or "80 кг на 10"
+ // 5) "80 кг на 10"
  const mSingle=s.match(/(\d+(?:[.,]\d+)?)\s*(?:кг|kg|kq)\s*(?:на|x|х|×|—|-|\s)\s*(\d+)/i);
  if(mSingle)return [{weight:Math.max(0,parseFloat(mSingle[1].replace(',','.'))),reps:Math.max(1,parseInt(mSingle[2],10))}];
  return null;
@@ -600,7 +636,8 @@ function parseWorkoutProgramText(rawText,fallbackName=''){
  let name='',group='',style='',parsedExercises=[],currentEx=null;
  let explicitGroup=false,explicitStyle=false;
  for(const rawLine of lines){
-  let line=rawLine.replace(/^[-•*▪︎]\s*/,'').trim();
+  const isBullet=/^[-•*▪︎●◦]\s*/.test(rawLine);
+  let line=rawLine.replace(/^[-•*▪︎●◦]\s*/,'').trim();
   if(!line)continue;
   // Heading / metadata
   const mTitle=line.match(/^(?:#{1,3}\s*|программа\s*[:\-—]|название\s*[:\-—]|program\s*[:\-—]|proqram\s*[:\-—])\s*(.+)$/i);
@@ -609,29 +646,51 @@ function parseWorkoutProgramText(rawText,fallbackName=''){
   if(mGrp){group=detectProgramGroup(mGrp[1]);explicitGroup=true;continue}
   const mSty=line.match(/^(?:стиль|style|stil)\s*[:\-—]\s*(.+)$/i);
   if(mSty){style=detectProgramStyle(mSty[1]);explicitStyle=true;continue}
-  // Multi-line set row belonging to currentEx: "1 подход: 20 кг x 10" or "Подход 2: 50x10" or "1) 20x10"
+  // Multi-line set row belonging to currentEx: bullet "• 10 кг × 15", "1 подход: 20 кг x 10", or plain "30 кг (на каждую сторону) × 12"
   if(currentEx){
+   const prevR=currentEx.setList.length?currentEx.setList[currentEx.setList.length-1].reps:10;
+   if(isBullet){
+    const sl=parseSingleSetBullet(line,prevR)||parseSetsSpec(line,prevR);
+    if(sl){
+     currentEx.setList.push(...sl);
+     // Preserve inline note like "(на каждую сторону)" in comment
+     const extraNote=line.match(/\(([^)]+)\)/);
+     if(extraNote&&!/подход|сет|set/i.test(extraNote[1])){
+      const noteTxt=extraNote[1].trim();
+      if(!currentEx.comment.includes(noteTxt))currentEx.comment=currentEx.comment?`${currentEx.comment}; ${noteTxt}`:noteTxt;
+     }
+     continue;
+    }
+   }
    const mSetLine=line.match(/^(?:(?:подход|сет|set)\s*\d+\s*[:\-—]?|\d+\s*(?:подход|сет|set)\s*[:\-—]?|\d+\s*[\):]\s*)(.+)$/i);
    if(mSetLine){
-    const sl=parseSetsSpec(mSetLine[1]);
+    const sl=parseSingleSetBullet(mSetLine[1],prevR)||parseSetsSpec(mSetLine[1],prevR);
     if(sl){currentEx.setList.push(...sl);continue}
    }
+   const mDirectSet=/^\d/.test(line)&&!/^\d+\s*[.)]\s+/.test(line)?parseSingleSetBullet(line,prevR):null;
+   if(mDirectSet){currentEx.setList.push(...mDirectSet);continue}
   }
   // Extract inline comment after //
   let comment='';
   const cIdx=line.indexOf('//');
   if(cIdx>=0){comment=line.slice(cIdx+2).trim();line=line.slice(0,cIdx).trim()}
-  // Remove leading numbering "1. " or "1) "
-  line=line.replace(/^\d+\s*[.)]\s+/,'').trim();
+  // Detect numbered exercise heading ("1. ...", "2) ...") or heading ending with ":"
+  const isNumbered=/^\d+\s*[.)]\s+/.test(line);
+  const endsWithColon=/:\s*$/.test(line);
+  line=line.replace(/^\d+\s*[.)]\s+/,'').replace(/:\s*$/,'').trim();
   // Try splitting by " — ", " - ", ": "
   let exName=line,spec='',sepMatch=line.match(/^(.+?)\s*(?:[:—–]|\s-\s)\s*(.+)$/);
   if(sepMatch){
    const candidateSpec=parseSetsSpec(sepMatch[2]);
    if(candidateSpec){exName=sepMatch[1].trim();spec=sepMatch[2].trim()}
+   else if(endsWithColon||isNumbered){
+    // e.g. "Жим плеч в тренажёре (Titan Shoulder Press) — снизу вверх:"
+    exName=sepMatch[1].trim();
+    comment=comment?`${sepMatch[2].trim()}; ${comment}`:sepMatch[2].trim();
+   }
   }
   let setList=spec?parseSetsSpec(spec):null;
   if(!setList){
-   // Look for inline sets pattern inside the line without separator (e.g. "Подтягивания 4x12" or "Жим 20x10, 50x10")
    const mInline=line.match(/^([^\d]+?)\s+(\d+(?:[.,]\d+)?\s*(?:кг|kg|kq)?\s*[xх×*]\s*\d+.*)$/i);
    if(mInline){
     const cand=parseSetsSpec(mInline[2]);
@@ -639,34 +698,37 @@ function parseWorkoutProgramText(rawText,fallbackName=''){
    }
   }
   if(!setList){
-   // Look for "4 подхода по 12" inline
-   const mW=line.match(/^([^\d]+?)\s+(\d+\s*(?:подход\w*|сет\w*|sets?).*)$/i);
+   const mW=line.match(/^([^\d]+?)\s+(\d+\s*(?:подход[а-яё]*|сет[а-яё]*|sets?).*)$/i);
    if(mW){
     const cand=parseSetsSpec(mW[2]);
     if(cand){exName=mW[1].trim();setList=cand}
    }
   }
-  // If line has a trailing parenthetical comment like "(свой вес)"
   const mParen=exName.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
-  if(mParen){exName=mParen[1].trim();comment=comment?`${comment}; ${mParen[2].trim()}`:mParen[2].trim()}
+  if(mParen&&!comment.includes(mParen[2].trim())){
+   // Keep equipment/clarification readable in exercise name when it's a heading
+   if(!endsWithColon&&!isNumbered){exName=mParen[1].trim();comment=comment?`${comment}; ${mParen[2].trim()}`:mParen[2].trim()}
+  }
   if(setList&&exName.length>=2){
    const matched=matchExistingExercise(exName);
    const cleanName=matched?matched.name:exName;
    const exGroup=matched?matched.group:detectProgramGroup(exName);
    currentEx={exerciseId:matched?matched.id:null,name:cleanName,group:exGroup,isNew:!matched,setList,sets:setList.length,weight:Math.max(...setList.map(s=>s.weight)),reps:setList[0].reps,comment};
    parsedExercises.push(currentEx);
-  }else if(!name&&!parsedExercises.length&&line.length<=60){
+  }else if(!name&&!parsedExercises.length&&!isNumbered&&!endsWithColon&&line.length<=80){
    name=line;
-  }else if(line.length>=3&&!/^(?:отдых|rest|istirahət)/i.test(line)){
-   // Potential exercise heading for multi-line sets that follow
+  }else if((isNumbered||endsWithColon)&&exName.length>=2){
    const matched=matchExistingExercise(exName);
-   if(matched||lines.some(nl=>/подход|сет|set/i.test(nl))){
-    currentEx={exerciseId:matched?matched.id:null,name:matched?matched.name:exName,group:matched?matched.group:detectProgramGroup(exName),isNew:!matched,setList:[],sets:0,weight:0,reps:10,comment};
+   currentEx={exerciseId:matched?matched.id:null,name:matched?matched.name:exName,group:matched?matched.group:detectProgramGroup(exName),isNew:!matched,setList:[],sets:0,weight:0,reps:10,comment};
+   parsedExercises.push(currentEx);
+  }else if(line.length>=3&&!/^(?:отдых|rest|istirahət)/i.test(line)){
+   const matched=matchExistingExercise(exName);
+   if(matched){
+    currentEx={exerciseId:matched.id,name:matched.name,group:matched.group,isNew:false,setList:[],sets:0,weight:0,reps:10,comment};
     parsedExercises.push(currentEx);
    }
   }
  }
- // Drop empty multi-line headers that ended up with 0 sets (default to 3x10 only if matched)
  parsedExercises=parsedExercises.filter(e=>{if(e.setList.length)return true;if(!e.isNew){e.setList=[{weight:0,reps:10},{weight:0,reps:10},{weight:0,reps:10}];e.sets=3;e.reps=10;return true}return false});
  parsedExercises.forEach(e=>{e.sets=e.setList.length;e.weight=Math.max(0,...e.setList.map(s=>s.weight));e.reps=e.setList[0]?.reps||10});
  if(!name)name=fallbackName||tr('Новая программа');
