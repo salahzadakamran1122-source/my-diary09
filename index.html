@@ -412,14 +412,14 @@ body.light .paycal-badge.soon{color:#166534}
 
     <div class="page" id="notes">
       <div class="section-head"><div><h3>Заметки</h3><p>Короткие записи, рецепты, идеи и важное</p></div></div>
-      <div class="card"><div class="form"><div class="field"><label>Текст</label><textarea id="noteText" placeholder="Напиши заметку, мысль или рецепт..."></textarea></div><div class="row two"><div class="field"><label>Категория</label><select id="noteCategory"><option>Заметка</option><option>Рецепт</option><option>Идея</option><option>Важное</option></select></div><div class="field"><label>Цвет стикера</label><select id="noteColor"><option value="sage">Зелёный</option><option value="sand">Песочный</option><option value="clay">Терракота</option><option value="ocean">Синий</option></select></div></div><div class="form-actions"><button class="btn" id="cancelNote" style="display:none">Отмена</button><button class="btn primary" id="saveNote">Сохранить заметку</button></div></div></div>
+      <div class="card"><div class="form"><div class="field"><label for="noteText">Текст</label><textarea id="noteText" placeholder="Напиши заметку, мысль или рецепт..."></textarea></div><div class="row two"><div class="field"><label for="noteCategory">Категория</label><select id="noteCategory"><option>Заметка</option><option>Рецепт</option><option>Идея</option><option>Важное</option></select></div><div class="field"><label for="noteColor">Цвет стикера</label><select id="noteColor"><option value="sage">Зелёный</option><option value="sand">Песочный</option><option value="clay">Терракота</option><option value="ocean">Синий</option></select></div></div><div class="form-actions"><button class="btn" id="cancelNote" style="display:none">Отмена</button><button class="btn primary" id="saveNote">Сохранить заметку</button></div></div></div>
       <div class="section-head"><div><h3>Все записи</h3><p>Можно редактировать и удалять</p></div></div><div class="card"><div class="list" id="notesList"></div></div>
     </div>
 
     <div class="page" id="workouts">
       <div class="tabs" id="workoutTabs"><button class="tab-btn active" data-wtab="log">Журнал</button><button class="tab-btn" data-wtab="exercises">Упражнения</button><button class="tab-btn" data-wtab="programs">Программы</button><button class="tab-btn" data-wtab="runner">Таймер</button></div>
       <div id="workoutLogTab">
-        <div class="card"><div class="toolbar"><div><div class="eyebrow">Записать выполненное</div><div class="program-sub">Упражнение → подходы → вес → повторения → стиль → комментарий</div></div><div class="toolbar-left" style="width:auto"><button class="btn primary" id="saveWorkoutLog">Сохранить подходы</button><button class="btn success" id="finishWorkoutBtn">✓ Готово</button></div></div><div class="form"><div class="row"><div class="field"><label>Упражнение</label><select id="logExercise"></select></div><div class="field"><label>Вес, кг</label><input id="logWeight" type="number" step="0.5" placeholder="80"></div><div class="field"><label>Подходы</label><input id="logSets" type="number" min="1" placeholder="3"></div></div><div class="row three"><div class="field"><label>Повторения</label><input id="logReps" type="number" min="1" placeholder="10"></div><div class="field"><label>Стиль</label><select id="logStyle"><option value="hypertrophy">Гипертрофия</option><option value="strength">Сила</option><option value="crossfit">CrossFit</option></select></div><div class="field"><label>Комментарий</label><input id="logComment" placeholder="Например: последний подход тяжёлый"></div></div></div></div>
+        <div class="card"><div class="toolbar"><div><div class="eyebrow">Записать выполненное</div><div class="program-sub">Упражнение → подходы → вес → повторения → стиль → комментарий</div></div><div class="toolbar-left" style="width:auto"><button class="btn primary" id="saveWorkoutLog">Сохранить подходы</button><button class="btn success" id="finishWorkoutBtn">✓ Готово</button></div></div><div class="form"><div class="row"><div class="field"><label for="logExercise">Упражнение</label><select id="logExercise"></select></div><div class="field"><label for="logWeight">Вес, кг</label><input id="logWeight" type="number" step="0.5" placeholder="80"></div><div class="field"><label for="logSets">Подходы</label><input id="logSets" type="number" min="1" placeholder="3"></div></div><div class="row three"><div class="field"><label for="logReps">Повторения</label><input id="logReps" type="number" min="1" placeholder="10"></div><div class="field"><label for="logStyle">Стиль</label><select id="logStyle"><option value="hypertrophy">Гипертрофия</option><option value="strength">Сила</option><option value="crossfit">CrossFit</option></select></div><div class="field"><label for="logComment">Комментарий</label><input id="logComment" placeholder="Например: последний подход тяжёлый"></div></div></div></div>
         <div class="section-head"><div><h3>История зала</h3><p>В каждой записи сохраняются вес, подходы и повторения</p></div></div><div class="card"><div class="list" id="workoutsList"></div></div>
       </div>
       <div id="workoutExercisesTab" style="display:none"><div class="exercise-grid"><div class="card"><div class="toolbar"><div><div class="eyebrow">Каталог</div><div class="program-sub">Добавляй свои упражнения</div></div><button class="btn primary" id="addExerciseBtn">+ Добавить</button></div><div class="list" id="exerciseList"></div></div><div class="card"><div class="eyebrow">Подсказка</div><p class="hint">Свои упражнения сразу доступны в журнале и в конструкторе программ. Группу мышц указывай точно, чтобы позже удобнее собирать план.</p></div></div></div>
@@ -432,7 +432,7 @@ body.light .paycal-badge.soon{color:#166534}
       <div class="finance-accounts"><div class="account-card"><div class="account-top"><span class="account-title">Наличные</span><span class="pill">кошелёк</span></div><div class="account-num" id="cashBalance">0 ₼</div><div class="account-sub">Часть общего бюджета</div></div><div class="account-card"><div class="account-top"><span class="account-title">Зарплатная карта</span><span class="pill">карта</span></div><div class="account-num" id="salaryBalance">0 ₼</div><div class="account-sub">Зарплата и обычные пополнения</div></div><div class="account-card credit"><div class="account-top"><span class="account-title">Кредитная карта</span><button class="btn small warn" id="editCreditBtn">Замок</button></div><div class="account-num" id="creditDebtBalance">Долг: 0 ₼</div><div class="account-sub" id="creditLimitText">Лимит: 500 ₼ · Доступно: 500 ₼</div></div></div>
       <div class="section-head"><div><h3>Общий бюджет</h3><p>Только твои собственные деньги: наличные + зарплатная карта</p></div><div class="finance-total" id="financeTotal">0 ₼</div></div>
       <div class="grid-2">
-        <div class="card"><div class="toolbar"><div><div class="eyebrow">Новая операция</div><div class="program-sub">Всегда выбирай реальный источник денег</div></div></div><div class="form"><div class="row two"><div class="field"><label>Счёт</label><select id="financeAccount"><option value="cash">Наличные</option><option value="salary">Зарплатная карта</option><option value="credit">Кредитная карта</option></select></div><div class="field"><label>Тип</label><select id="financeType"><option value="expense">Расход</option><option value="income">Доход / пополнение</option></select></div></div><div class="row two"><div class="field"><label>Категория</label><select id="financeCategory"><option>Дом</option><option>Ребёнок</option><option>Машина</option><option>Коммуналка</option><option>Еда</option><option>Перекусы</option><option>Ресторан</option><option>Гулять</option><option>Здоровье</option><option>Другое</option></select></div><div class="field"><label>Сумма, ₼</label><input id="financeAmount" type="number" min="0" step="0.01" placeholder="0"></div></div><div class="field"><label>Комментарий</label><input id="financeComment" placeholder="Куда ушли или откуда пришли деньги"></div><div class="form-actions"><button class="btn primary" id="applyFinance">Провести операцию</button></div><div class="notice">Доход на кредитку трактуется как погашение долга. Расход по кредитке увеличивает долг и уменьшает доступный лимит.</div></div></div>
+        <div class="card"><div class="toolbar"><div><div class="eyebrow">Новая операция</div><div class="program-sub">Всегда выбирай реальный источник денег</div></div></div><div class="form"><div class="row two"><div class="field"><label for="financeAccount">Счёт</label><select id="financeAccount"><option value="cash">Наличные</option><option value="salary">Зарплатная карта</option><option value="credit">Кредитная карта</option></select></div><div class="field"><label for="financeType">Тип</label><select id="financeType"><option value="expense">Расход</option><option value="income">Доход / пополнение</option></select></div></div><div class="row two"><div class="field"><label for="financeCategory">Категория</label><select id="financeCategory"><option>Дом</option><option>Ребёнок</option><option>Машина</option><option>Коммуналка</option><option>Еда</option><option>Перекусы</option><option>Ресторан</option><option>Гулять</option><option>Здоровье</option><option>Другое</option></select></div><div class="field"><label for="financeAmount">Сумма, ₼</label><input id="financeAmount" type="number" min="0" step="0.01" placeholder="0"></div></div><div class="field"><label for="financeComment">Комментарий</label><input id="financeComment" placeholder="Куда ушли или откуда пришли деньги"></div><div class="form-actions"><button class="btn primary" id="applyFinance">Провести операцию</button></div><div class="notice">Доход на кредитку трактуется как погашение долга. Расход по кредитке увеличивает долг и уменьшает доступный лимит.</div></div></div>
         <div class="card"><div class="toolbar"><div><div class="eyebrow">Кредитная карта</div><div class="program-sub">Изменение лимита защищено PIN-кодом</div></div><span class="pill">закрытая настройка</span></div><div class="notice"><strong>Лимит не входит в общий бюджет.</strong><br>Он показывает доступный кредит, а не твои собственные деньги.</div><div class="form-actions" style="margin-top:12px"><button class="btn warn" id="creditSettingsBtn">Настроить лимит и PIN</button></div></div>
       </div><section class="card" style="margin-bottom:16px"><div class="toolbar"><h3>Итоги месяца</h3><input id="reportMonth" type="month" style="width:auto;max-width:100%" aria-label="Месяц"></div><div id="report"></div></section>
       <div class="section-head"><div><h3>Долги</h3><p>Отдельно от общего бюджета, с датами взятия и следующей оплаты</p></div><div class="toolbar-left"><button class="btn" id="notifyBtn">Включить уведомления</button><button class="btn primary" id="addDebtBtn">+ Добавить долг</button></div></div>
@@ -1874,12 +1874,48 @@ async function deleteLibraryItem(id){const item=libraryItems.find(x=>x.id===id);
 function deleteFolder(id){if(folders.length<=1){showToast('Оставь хотя бы одну папку.');return}if(libraryItems.some(i=>i.folderId===id)){showToast('Сначала удали содержимое папки.');return}folders=folders.filter(f=>f.id!==id);if(selectedFolderId===id)selectedFolderId=folders[0].id;saveAll();renderLibrary();showToast('Папка удалена.')}
 
 function searchAll(){const q=$('searchInput').value.toLowerCase().trim();if(!q){$('searchResults').innerHTML='<div class="empty">Начни вводить запрос — поиск охватывает весь сайт.</div>';return}const out=[];const add=(type,title,meta,page,id,extra='')=>{const hay=`${title} ${meta} ${extra}`.toLowerCase();if((hay+' '+trData(title)+' '+trData(meta)+' '+exerciseLabel(title)).toLowerCase().includes(q))out.push({type,title,meta,page,id})};notes.forEach(n=>add('Заметка',n.text,n.category,'notes',n.id));workouts.forEach(w=>add('Тренировка',w.ex,`${w.weight} кг · ${w.reps} повтор. · ${w.comment||''}`,'workouts',w.id));programs.forEach(p=>add('Программа',p.name,`${p.group} · ${styleName(p.style)}`,'workouts',p.id));exercises.forEach(e=>add('Упражнение',e.name,e.group,'workouts',e.id));finance.forEach(f=>add('Финансы',f.category,`${f.comment} · ${f.account} ${money(f.amount)} ${f.date}`,'finance',f.id));debts.forEach(d=>add('Долг',`${d.type==='lent'?'Дал':'Взял'} · ${d.person}`,`${money(d.amount)} · ${dateHuman(d.dueDate)}`,'finance',d.id));plans.forEach(p=>add('План',p.title,`${dateHuman(p.date)} · ${p.note||''}`,'planning',p.id));meals.forEach(m=>add('Питание',m.name,`${dateHuman(m.date)} · ${m.time}`,'planning',m.id));libraryItems.forEach(i=>add('Библиотека',i.title,i.meta,'library',i.id));workoutSessions.forEach(x=>add('Тренировка',x.title,x.date+' '+(x.note||''),'planning',x.id,'session'));$('searchResults').innerHTML=out.length?out.map(r=>`<button class="source-item" data-search-page="${r.page||''}" data-kind="${esc(r.type)}" data-search-track="${r.id||''}"><strong class="user-content">${esc(r.title)}</strong><span><span>${esc(tr(r.type))}</span> · <span class="user-content">${esc(r.meta)}</span></span></button>`).join(''):'<div class="empty">Ничего не найдено.</div>'}
-function openModal(kind,html){modalStack=[];$('modalBox').innerHTML=html;$('modal').classList.add('show');$('modal').dataset.kind=kind;$('modalBox').scrollTop=0;$('modalBox').focus({preventScroll:true})}
+
+let _autoLabelSeq=0;
+function linkFormLabels(root=document){
+ if(!root||!root.querySelectorAll)return;
+ root.querySelectorAll('label').forEach(lbl=>{
+  if(lbl.hasAttribute('for')&&lbl.getAttribute('for'))return;
+  if(lbl.querySelector('input,select,textarea'))return;
+  let ctrl=null;
+  const next=lbl.nextElementSibling;
+  if(next&&next.matches('input,select,textarea'))ctrl=next;
+  if(!ctrl){
+   const field=lbl.closest('.field');
+   if(field)ctrl=field.querySelector('input,select,textarea');
+  }
+  if(!ctrl&&next)ctrl=next.querySelector('input,select,textarea');
+  if(!ctrl)return;
+  if(!ctrl.id){_autoLabelSeq+=1;ctrl.id='auto-field-'+_autoLabelSeq}
+  lbl.setAttribute('for',ctrl.id);
+ });
+}
+
+function openModal(kind,html){modalStack=[];$('modalBox').innerHTML=html;linkFormLabels($('modalBox'));$('modal').classList.add('show');$('modal').dataset.kind=kind;$('modalBox').scrollTop=0;$('modalBox').focus({preventScroll:true})}
 function closeModal(){
- if(modalStack.length){const parent=modalStack.pop();$('modalBox').innerHTML=parent.html;restoreModalValues(parent.values||{});$('modal').classList.add('show');$('modal').dataset.kind=parent.kind;if(parent.kind==='program'){bindProgramModal();renderPickedExercises();renderProgramTimingUI();}applyLanguage();return}
+ if(modalStack.length){const parent=modalStack.pop();$('modalBox').innerHTML=parent.html;linkFormLabels($('modalBox'));restoreModalValues(parent.values||{});$('modal').classList.add('show');$('modal').dataset.kind=parent.kind;if(parent.kind==='program'){bindProgramModal();renderPickedExercises();renderProgramTimingUI();}applyLanguage();return}
  $('modal').classList.remove('show');$('modalBox').innerHTML='';$('modal').dataset.kind=''
 }
 function readBlobAsDataURL(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result));r.onerror=()=>reject(r.error||new Error('File read failed'));r.readAsDataURL(blob)})}
+function dataUrlToBlob(dataUrl,fallbackMime='application/octet-stream'){
+ const s=String(dataUrl||'');
+ const comma=s.indexOf(',');
+ if(!s.startsWith('data:')||comma<0)throw new Error(tr('Бэкап содержит некорректный файл библиотеки.'));
+ const meta=s.slice(5,comma),body=s.slice(comma+1);
+ const mimeMatch=meta.match(/^([^;,]+)/);
+ const mime=(mimeMatch?mimeMatch[1].trim():'')||fallbackMime||'application/octet-stream';
+ if(/;base64/i.test(meta)){
+  const bin=atob(body.replace(/\s+/g,''));
+  const bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new Blob([bytes],{type:mime});
+ }
+ return new Blob([decodeURIComponent(body)],{type:mime});
+}
 function isPlainRecord(v){return !!v&&typeof v==='object'&&!Array.isArray(v)}
 function validateBackupData(d){
  if(!isPlainRecord(d))throw new Error('Файл не является бэкапом дневника.');
@@ -1934,20 +1970,23 @@ function checkRecords(d){
  }
  if(d.folders||d.libraryItems||d.libraryFiles){
   check(d.folders?.length&&d.libraryItems);
-  const ids=new Set((d.libraryFiles||[]).map(f=>f.id));
-  check(ids.size===(d.libraryFiles||[]).length);
+  const allIds=new Set((d.libraryFiles||[]).map(f=>f.id));
+  check(allIds.size===(d.libraryFiles||[]).length);
+  const usedIds=new Set();
   for(const i of d.libraryItems){
    check(text(i.title)&&d.folders.some(x=>x.id===i.folderId)&&['ref','file'].includes(i.kind));
-   if(i.kind==='file'&&!d.isLocalSnapshot)check(ids.delete(i.fileId))
+   if(i.kind==='file'&&!d.isLocalSnapshot){check(allIds.has(i.fileId));usedIds.add(i.fileId)}
   }
-  check(!ids.size)
+  if(!d.isLocalSnapshot)check(usedIds.size===allIds.size)
  }
 }
 
 async function buildBackupPayload(){
  const data=JSON.parse(JSON.stringify({version:8,exportedAt:new Date().toISOString(),language:currentLang,theme:storage.getItem(KEY.theme)||'dark',notes,workouts,workoutSessions,finance,accounts,debts,programs,exercises,plans,folders,libraryItems,clicks,manager,meals,libraryFiles:[]}));
+ const seenBackupFiles=new Set();
  for(const item of data.libraryItems.filter(x=>x.kind==='file'&&x.fileId)){
-  try{const row=await getFileBlob(item.fileId);if(!row?.blob)throw new Error('Сохранённый файл отсутствует в хранилище.');data.libraryFiles.push({id:String(row.id),name:row.name||item.title,mime:row.mime||row.blob.type||'application/octet-stream',dataUrl:await readBlobAsDataURL(row.blob)})}
+  if(seenBackupFiles.has(String(item.fileId)))continue;
+  try{const row=await getFileBlob(item.fileId);if(!row?.blob)throw new Error('Сохранённый файл отсутствует в хранилище.');seenBackupFiles.add(String(item.fileId));data.libraryFiles.push({id:String(row.id),name:row.name||item.title,mime:row.mime||row.blob.type||'application/octet-stream',dataUrl:await readBlobAsDataURL(row.blob)})}
   catch(err){console.warn('Could not include library file in backup:',item.title,err);throw new Error(`Не удалось включить файл «${item.title}» в бэкап. Проверь хранилище библиотеки и повтори экспорт.`)}
  }
  return data;
@@ -1971,13 +2010,19 @@ async function restoreBackupObject(input,skipSnapshot=false){
  const oldFiles=libraryItems.filter(x=>x.kind==='file').map(x=>x.fileId);
  const before=state(),added=[];
  try{
+  const fileIdMap=new Map();
   for(const file of d.libraryFiles||[]){
-   const response=await fetch(file.dataUrl);
-   if(!response.ok)throw Error(tr('Проверь содержимое бэкапа.'));
-   const blob=await response.blob();
+   const blob=dataUrlToBlob(file.dataUrl,file.mime);
    const id='file-'+nextId()+'-'+Math.random().toString(36).slice(2);
-   await saveFileBlob({id,blob,name:file.name||'file',mime:blob.type});
-   added.push(id);d.libraryItems.find(i=>i.kind==='file'&&i.fileId===file.id).fileId=id
+   const mime=file.mime||blob.type||'application/octet-stream';
+   await saveFileBlob({id,blob,name:file.name||'file',mime});
+   added.push(id);
+   fileIdMap.set(file.id,id);
+  }
+  if(Array.isArray(d.libraryItems)&&fileIdMap.size){
+   for(const item of d.libraryItems){
+    if(item.kind==='file'&&fileIdMap.has(item.fileId))item.fileId=fileIdMap.get(item.fileId);
+   }
   }
   const next={...before};
   for(const key of Object.keys(before))if(Object.hasOwn(d,key))next[key]=d[key];
@@ -1994,7 +2039,14 @@ async function restoreBackupObject(input,skipSnapshot=false){
  if(d.theme){document.body.classList.toggle('light',d.theme==='light');setIcon('themeBtn',d.theme==='light'?'moon':'sun')}
  stopRunner();resetForms();resetNote();selectedFolderId=folders[0].id;selectedFinanceFilter='all';openWorkoutTab('log');selectDay(isoDate(new Date()));
  renderAll();openPage(selectedPage,false);applyLanguage();
- if(d.libraryItems&&!d.isLocalSnapshot)for(const id of oldFiles)await deleteFileBlob(id)
+ if(d.libraryItems&&!d.isLocalSnapshot)for(const id of oldFiles)await deleteFileBlob(id);
+ if(d.isLocalSnapshot&&Array.isArray(d.libraryItems)){
+  let missing=0;
+  for(const item of d.libraryItems){
+   if(item.kind==='file'&&item.fileId){try{const row=await getFileBlob(item.fileId);if(!row?.blob)missing++}catch{missing++}}
+  }
+  if(missing>0)showToast(`Внимание: ${missing} вложенных файлов отсутствуют в локальной библиотеке.`);
+ }
 }
 
 
@@ -2362,7 +2414,7 @@ function initExtras(){
  });
 
  $('fastNote').onclick=()=>{openPage('notes');$('noteText').focus()};
- $('fastCost').onclick=()=>{openPage('finance');$('financeType').value='expense';$('financeAmount').focus()};
+ $('fastCost').onclick=()=>{openPage('finance');$('financeType').value='expense';const amt=$('financeAmount');if(amt){amt.scrollIntoView({behavior:'smooth',block:'center'});amt.focus()}};
  $('fastPlan').onclick=()=>openPlanModal(isoDate(new Date()));
  $('agenda').onclick=e=>{const b=e.target.closest('[data-agenda]');if(b)followResult({searchPage:'planning',kind:'План',searchTrack:b.dataset.agenda})};
 
@@ -2390,12 +2442,12 @@ function initExtras(){
  },true)
 }
 
-if($('fastIncome'))$('fastIncome').onclick=()=>{openPage('finance');if(typeof addFinanceModal==='function')addFinanceModal('income');else if($('addIncomeBtn'))$('addIncomeBtn').click();else if($('addFinanceBtn'))$('addFinanceBtn').click()};
+if($('fastIncome'))$('fastIncome').onclick=()=>{openPage('finance');$('financeType').value='income';const amt=$('financeAmount');if(amt){amt.scrollIntoView({behavior:'smooth',block:'center'});amt.focus()}};
 if($('fastWorkout'))$('fastWorkout').onclick=()=>{openPage('workouts');if(typeof openWorkoutTab==='function')openWorkoutTab('log')};
 if($('requestPersistBtn'))$('requestPersistBtn').onclick=async()=>{try{const ok=await navigator.storage?.persist?.();showToast(ok?'Хранилище защищено от автоочистки.':'Браузер пока не выдал постоянную защиту. Регулярно скачивай JSON-бэкап.');renderSafetyPanel()}catch{showToast('Не удалось запросить защиту хранилища.')}};
 if($('createSnapshotBtn'))$('createSnapshotBtn').onclick=()=>createManualSnapshot('Вручную',false);
 debts=debts.map(normalizeDebt);
-initExtras();registerDiaryServiceWorker();setupFileLaunchHandler();try{navigator.storage?.persist?.().catch(()=>{})}catch{}renderAll();openPage('home',false);applyLanguage();renderSafetyPanel();setTimeout(()=>{handleIncomingBackupLaunch();checkMirrorRecovery()},250);setInterval(()=>{renderHome();renderCalendar();monthlyReport();managerReminderTick();applyLanguage()},60000);managerReminderTick();
+linkFormLabels(document);initExtras();registerDiaryServiceWorker();setupFileLaunchHandler();try{navigator.storage?.persist?.().catch(()=>{})}catch{}renderAll();openPage('home',false);applyLanguage();renderSafetyPanel();setTimeout(()=>{handleIncomingBackupLaunch();checkMirrorRecovery()},250);setInterval(()=>{renderHome();renderCalendar();monthlyReport();managerReminderTick();applyLanguage()},60000);managerReminderTick();
 
 </script>
 </body>

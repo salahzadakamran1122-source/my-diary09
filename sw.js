@@ -1,5 +1,5 @@
 const root=self.registration.scope;
-const cacheKey='md-app-'+root+'-v15';
+const cacheKey='md-app-'+root+'-v16';
 const assets=['index.html','manifest.json','icons/icon-192.png','icons/icon-512.png'].map(f=>new URL(f,root).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheKey).then(c=>c.addAll(assets)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('md-app-'+root+'-')&&k!==cacheKey).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
